@@ -1,0 +1,65 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="color-scheme" content="light">
+  <title>Warm Nose · Winter precipitation simulator</title>
+  <link rel="stylesheet" href="style.css">
+  <script src="model.js" defer></script>
+  <script src="app.js" defer></script>
+</head>
+<body>
+  <main class="page">
+    <header class="masthead">
+      <span class="wordmark"><span aria-hidden="true">✳</span> Winter weather lab</span>
+      <span>30 NOV 2026</span>
+    </header>
+    <header class="intro">
+      <h1>Warm Nose<span>.</span></h1>
+      <p>A snowflake falls through a warm layer.<br> What makes it to the ground?</p>
+    </header>
+    <div class="bench">
+      <section class="profile" aria-labelledby="profile-title">
+        <header class="panel-head">
+          <h2 id="profile-title">The air column</h2>
+          <div class="legend" aria-hidden="true"><span>Below 0 °C</span><span>Above 0 °C</span></div>
+        </header>
+        <canvas id="column" role="img" aria-label="Air column and particle descent"></canvas>
+        <div class="profile-foot">
+          <span>Altitude above ground</span>
+          <button class="release" id="release" type="button"><span aria-hidden="true">↓</span> Release a flake</button>
+        </div>
+      </section>
+      <section class="controls" aria-labelledby="controls-title">
+        <h2 id="controls-title">Set the air layers</h2>
+        <div class="presets" role="group" aria-label="Example air columns">
+          <button type="button" data-preset="snow">Snow</button>
+          <button type="button" data-preset="sleet">Sleet</button>
+          <button type="button" data-preset="ice">Freezing rain</button>
+          <button type="button" data-preset="rain">Rain</button>
+        </div>
+        <div class="parameter">
+          <label for="warm">Warm layer temperature</label>
+          <output for="warm" id="warm-value"></output>
+          <input id="warm" type="range" min="-3" max="6" step="0.5" value="3">
+          <span class="min">−3 °C</span><span class="max">+6 °C</span>
+        </div>
+        <div class="parameter">
+          <label for="depth">Surface cold layer depth</label>
+          <output for="depth" id="depth-value"></output>
+          <input id="depth" type="range" min="0" max="1600" step="50" value="250">
+          <span class="min">0 m</span><span class="max">1,600 m</span>
+        </div>
+        <section class="result" id="result" aria-live="polite" aria-atomic="true">
+          <span class="result-label">At the ground</span>
+          <span id="result-icon" class="result-icon" aria-hidden="true"></span>
+          <h3 id="outcome"></h3>
+          <p id="explanation"></p>
+        </section>
+      </section>
+    </div>
+    <footer><span>Idealized air column · Educational model</span><a href="https://www.weather.gov/iwx/sleetvsfreezingrain">How winter precipitation forms <span aria-hidden="true">↗</span></a></footer>
+  </main>
+</body>
+</html>

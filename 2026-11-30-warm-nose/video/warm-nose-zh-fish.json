@@ -1,0 +1,16 @@
+{
+  "output": "2026-11-30-warm-nose/video/warm-nose-zh-fish.mp4",
+  "provider": "Fish Audio REST API",
+  "model": "s2.1-pro-free",
+  "voice_id": "95d2e56952b446189d6160a821a08707",
+  "segment_durations": [
+    11.023673,
+    8.881633,
+    8.202449,
+    7.68,
+    7.131429
+  ],
+  "video_duration": 47.019184,
+  "fps": 15,
+  "resolution": "1920x1080"
+}
