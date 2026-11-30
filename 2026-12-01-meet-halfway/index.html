@@ -1,0 +1,66 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#eef0e6">
+  <title>Meet Halfway</title>
+  <link rel="stylesheet" href="style.css">
+  <script defer src="model.js"></script>
+  <script defer src="app.js"></script>
+</head>
+<body>
+  <main class="sheet">
+    <header class="masthead">
+      <p class="date"><time datetime="2026-12-01">1 December 2026 · Channel Tunnel breakthrough, 36 years ago today</time></p>
+      <h1>Meet Halfway</h1>
+      <p class="intro">Two crews dig toward each other under the sea, 22.3 km from England and 15.6 km from France. Each steers by sighting back along its own tunnel. But the air by the wall is slightly cooler, so light bends toward the wall, and the tunnel bends with it. Choose how they survey, then dig.</p>
+    </header>
+
+    <div class="layout">
+      <section class="stage">
+        <div class="scroll"><canvas id="plan" data-w="1000" data-h="270" aria-label="Map of the two tunnels with sideways drift exaggerated"></canvas></div>
+        <div class="trio">
+          <figure><figcaption>One sight line, bending exaggerated</figcaption><canvas id="sightView" data-w="330" data-h="178" aria-label="Light bending between survey stations"></canvas></figure>
+          <figure><figcaption>Where the two bores meet</figcaption><canvas id="face" data-w="250" data-h="178" aria-label="The two tunnel ends seen face on"></canvas></figure>
+          <figure><figcaption>Same plan, 400 tunnels</figcaption><canvas id="hist" data-w="400" data-h="178" aria-label="Distribution of the miss over 400 simulated tunnels"></canvas></figure>
+        </div>
+      </section>
+
+      <aside class="panel">
+        <fieldset class="controls">
+          <legend>Survey plan, both crews</legend>
+          <div class="row seg" role="group" aria-label="Station layout">
+            <button type="button" data-layout="wall" aria-pressed="true">One wall</button>
+            <button type="button" data-layout="zigzag" aria-pressed="false">Zigzag</button>
+            <button type="button" data-layout="centre" aria-pressed="false">Middle</button>
+          </div>
+          <label for="sight">Sight length <output id="sightOut"></output></label>
+          <input id="sight" type="range" min="100" max="400" step="10" value="250">
+          <label for="gyros">Gyro north checks <output id="gyrosOut"></output></label>
+          <input id="gyros" type="range" min="0" max="8" step="1" value="0">
+          <label for="gradient">Air near the wall <output id="gradientOut"></output></label>
+          <input id="gradient" type="range" min="0" max="0.02" step="0.001" value="0.01">
+          <div class="row actions">
+            <button id="dig" type="button" class="primary">Dig</button>
+            <button id="luck" type="button">New crews</button>
+          </div>
+        </fieldset>
+
+        <div class="verdict" id="verdict" aria-live="polite"></div>
+
+        <dl class="readout">
+          <div><dt>Typical miss</dt><dd id="typical">–</dd><span class="sub">median of 400</span></div>
+          <div><dt>Digging stopped</dt><dd id="hours">–</dd><span class="sub">both sides, for survey</span></div>
+        </dl>
+
+        <table><thead><tr><th>Plan dug</th><th>Miss</th><th>Stopped</th></tr></thead><tbody id="log"></tbody></table>
+      </aside>
+    </div>
+
+    <footer>
+      <p>Toy model. The real service tunnel drives were 358 mm apart sideways and 58 mm in height, according to two engineering-history sources (other accounts say about 30 cm and 8 cm). The distances and that 358 mm are from the record. The temperature gradient, instrument errors and hours are my own round numbers, and height is left out. Crews really did use gyrotheodolites to check the direction against true north.</p>
+    </footer>
+  </main>
+</body>
+</html>
