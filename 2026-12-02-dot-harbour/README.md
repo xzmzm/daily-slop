@@ -14,6 +14,6 @@ Open `index.html` in a browser. To serve it from the repository root, run `pytho
 
 ## Walkthrough
 
-The [Chinese video](video/dot-harbour-zh-fish.mp4) includes burned-in captions. The [subtitles](video/dot-harbour-zh-fish.srt) and [render command](video/README.md) are alongside it.
+The 49-second Chinese walkthrough includes burned-in captions. The recording and its subtitles are also in the local `video/` folder. [Download the video](https://raw.githubusercontent.com/xzmzm/daily-slop/main/2026-12-02-dot-harbour/video/dot-harbour-zh-fish.mp4) · [Subtitles](https://raw.githubusercontent.com/xzmzm/daily-slop/main/2026-12-02-dot-harbour/video/dot-harbour-zh-fish.srt) · [Render command](https://github.com/xzmzm/daily-slop/blob/main/2026-12-02-dot-harbour/video/README.md)
 
 Run `python3 test_studio.py` in this folder for the browser checks. They use Python Playwright with Chromium installed.
