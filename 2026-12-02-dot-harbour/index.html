@@ -1,0 +1,111 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#f7f6ef">
+  <meta name="description" content="Explore a pointillist harbour in three lights. Move a loupe over the painting to see the individual marks and their combined colour.">
+  <title>Dot Harbour · Daily Slop</title>
+  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='5' fill='%23f7f6ef'/%3E%3Cg fill='%23ae482e'%3E%3Ccircle cx='11' cy='10' r='4'/%3E%3Ccircle cx='21' cy='10' r='4'/%3E%3Ccircle cx='6' cy='20' r='4'/%3E%3Ccircle cx='16' cy='20' r='4'/%3E%3Ccircle cx='26' cy='20' r='4'/%3E%3C/g%3E%3C/svg%3E">
+  <link rel="stylesheet" href="style.css">
+  <script defer src="painting.js"></script>
+  <script defer src="studio.js"></script>
+</head>
+<body>
+  <div class="sheet">
+    <header class="mast">
+      <a class="gallery-link" href="../index.html" aria-label="Daily Slop gallery">
+        <span class="dotmark" aria-hidden="true">⠿</span> Daily Slop
+      </a>
+      <div class="mast-right">
+        <time datetime="2026-12-02">02 Dec 2026</time>
+        <button class="notes-button" id="open-notes" type="button"><span class="info-icon" aria-hidden="true">i</span> Studio notes</button>
+      </div>
+    </header>
+    <main>
+      <div class="intro">
+        <div>
+          <p class="kicker"><span></span> A pointillism studio</p>
+          <h1>Dot <em>Harbour</em><b>.</b></h1>
+        </div>
+        <p class="instruction" id="paint-hint">Pick a spot on the painting to look inside the colour. Change the light to see what happens to the same marks.</p>
+      </div>
+      <div class="workspace">
+        <div class="print-column">
+          <figure class="print">
+            <div class="mount">
+              <div class="art" id="art">
+                <canvas id="painting" width="1200" height="650" tabindex="0" role="application"
+                  aria-label="Harbour painting. Click or drag to sample. Use arrow keys to move the loupe and Shift for larger steps."
+                  aria-describedby="paint-hint">A lighthouse, two sailboats and a sunlit strip of water, painted in coloured dots.</canvas>
+                <span id="target" aria-hidden="true"></span>
+              </div>
+            </div>
+            <figcaption>
+              <span><i class="caption-mark" aria-hidden="true"></i> <span id="print-title">Outer harbour, dusk</span></span>
+              <span class="medium">Digital pigment study</span>
+            </figcaption>
+          </figure>
+          <div class="toolbar">
+            <div class="light-control" role="group" aria-label="Harbour light">
+              <span class="eyelabel">Light</span>
+              <div class="choices">
+                <button type="button" data-light="morning" aria-pressed="false"><i aria-hidden="true"></i>Morning</button>
+                <button type="button" data-light="noon" aria-pressed="false"><i aria-hidden="true"></i>Noon</button>
+                <button type="button" data-light="dusk" aria-pressed="true"><i aria-hidden="true"></i>Dusk</button>
+              </div>
+            </div>
+            <button type="button" id="save"><svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3v12m-4-4 4 4 4-4M5 16v4h14v-4"/></svg>Save print</button>
+          </div>
+          <span class="sr-only" role="status" id="save-status"></span>
+        </div>
+        <aside class="inspector" aria-labelledby="loupe-title">
+          <div class="instrument-header">
+            <h2 id="loupe-title">The loupe</h2>
+            <div class="powers" role="group" aria-label="Loupe magnification">
+              <button type="button" data-power="4" aria-pressed="false">4×</button>
+              <button type="button" data-power="8" aria-pressed="true">8×</button>
+            </div>
+          </div>
+          <div class="sample">
+            <div class="lens-bed">
+              <div class="optics"><canvas id="lens" width="360" height="360" role="img" aria-label="Magnified paint sample"></canvas></div>
+            </div>
+            <div class="sample-details">
+              <div class="where">
+                <span class="eyelabel">Selected area</span>
+                <div class="point-select">
+                  <select id="detail" aria-label="Jump to a detail on the painting">
+                    <option value="free" disabled hidden>Open water</option>
+                    <option value="sun">Sun disc</option>
+                    <option value="sail">Linen sail</option>
+                    <option value="tower">Lighthouse</option>
+                    <option value="water" selected>Sunlit water</option>
+                  </select>
+                </div>
+              </div>
+              <div class="pigments">
+                <h3 class="eyelabel">Most frequent pigments</h3>
+                <ul id="inks"></ul>
+              </div>
+              <div class="average">
+                <span class="eyelabel">Sample average</span>
+                <output id="average"></output>
+              </div>
+            </div>
+          </div>
+          <span class="sr-only" id="sample-status" role="status"></span>
+        </aside>
+      </div>
+    </main>
+  </div>
+  <dialog id="notes" aria-labelledby="notes-title">
+    <div class="dialog-top"><span class="kicker">Studio notes</span><button class="close" id="close-notes" type="button" aria-label="Close studio notes">×</button></div>
+    <h2 id="notes-title">A little distance</h2>
+    <p>Georges Seurat was born on 2 December 1859. Look closely at one of his coastal paintings and a patch of quiet water breaks into separate touches of colour.</p>
+    <p>This imaginary harbour keeps every mark in place across three lights. The loupe lists the three most common pigments by mark count. The swatch averages the light from every pixel inside the circle.</p>
+    <p>Click or drag on the print, or choose a detail from the menu. With the painting focused, use the arrow keys for fine movements and hold Shift for larger steps.</p>
+    <p class="source">See Seurat’s harbour at the <a href="https://www.nationalgallery.org.uk/paintings/georges-seurat-the-channel-of-gravelines-grand-fort-philippe">National Gallery</a>.</p>
+  </dialog>
+</body>
+</html>
