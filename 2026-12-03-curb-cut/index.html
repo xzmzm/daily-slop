@@ -1,0 +1,59 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="description" content="Change two crossings and see how far a step-free trip takes you.">
+  <title>Curb Cut · A step-free street map</title>
+  <link rel="stylesheet" href="style.css">
+  <script defer src="routes.js"></script>
+  <script defer src="app.js"></script>
+</head>
+<body>
+  <main class="sheet">
+    <header class="mast">
+      <span><span class="sign" aria-hidden="true">↳</span> STREET DESIGN LAB</span>
+      <a href="https://raw.githubusercontent.com/xzmzm/daily-slop/main/2026-12-03-curb-cut/video/curb-cut-zh-fish.mp4" target="_blank" rel="noopener">中文视频</a>
+    </header>
+    <div class="intro">
+      <h1>Curb Cut<span>.</span></h1>
+      <p>How far is the library when every crossing has to be step-free?</p>
+    </div>
+    <div class="workspace">
+      <section class="map-panel" aria-labelledby="map-title">
+        <header class="map-header">
+          <h2 id="map-title">Westbank neighborhood</h2>
+          <span>FICTIONAL STREET MAP</span>
+        </header>
+        <div class="map">
+          <canvas id="map" width="900" height="522" aria-hidden="true"></canvas>
+          <noscript>Enable JavaScript to calculate and draw the route.</noscript>
+        </div>
+        <ul class="legend" aria-label="Map legend">
+          <li><i class="route-mark"></i> Step-free route</li>
+          <li><i class="barrier-mark" aria-hidden="true">×</i> Barrier</li>
+          <li><i class="fixed-mark" aria-hidden="true">!</i> Closed gate</li>
+        </ul>
+      </section>
+      <aside class="controls" aria-label="Route controls">
+        <div class="readout" role="status" aria-atomic="true">
+          <p class="label">STATION TO LIBRARY</p>
+          <p class="distance"><span id="distance">1,056</span> <small>m</small></p>
+          <p id="comparison">376 m longer than the direct route</p>
+          <p id="directions">Via Foundry Lane</p>
+        </div>
+        <fieldset>
+          <legend>Change the street</legend>
+          <label class="option"><input type="checkbox" id="curb">
+            <span><strong>Lower the curb</strong><small>Market Street, west crossing</small></span>
+          </label>
+          <label class="option"><input type="checkbox" id="steps">
+            <span><strong>Add a ramp</strong><small>Market Street, library approach</small></span>
+          </label>
+        </fieldset>
+        <button id="reset" type="button" disabled>Reset street</button>
+      </aside>
+    </div>
+  </main>
+</body>
+</html>

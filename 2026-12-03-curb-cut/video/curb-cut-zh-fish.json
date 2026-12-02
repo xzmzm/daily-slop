@@ -1,0 +1,17 @@
+{
+  "output": "2026-12-03-curb-cut/video/curb-cut-zh-fish.mp4",
+  "provider": "Fish Audio REST API",
+  "model": "s2.1-pro-free",
+  "voice_id": "95d2e56952b446189d6160a821a08707",
+  "segment_durations": [
+    4.153469,
+    6.948571,
+    8.280816,
+    4.937143,
+    6.060408,
+    4.231837
+  ],
+  "video_duration": 38.312245,
+  "fps": 15,
+  "resolution": "1920x1080"
+}
