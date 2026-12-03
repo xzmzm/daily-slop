@@ -1,0 +1,82 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="description" content="Four peculiar dice. Pick a matchup, count the outcomes, and see what happens when you roll two.">
+  <title>Double Take — Efron’s Dice</title>
+  <link rel="stylesheet" href="style.css">
+  <script src="dice.js" defer></script>
+  <script src="app.js" defer></script>
+</head>
+<body>
+  <main class="sheet">
+    <header class="masthead">
+      <div class="edition"><span class="mark" aria-hidden="true">⠿</span> THE PROBABILITY TABLE</div>
+      <time datetime="2026-12-04">04 DEC 2026</time>
+    </header>
+    <section class="intro" aria-labelledby="title">
+      <div>
+        <h1 id="title">Double <em>Take.</em></h1>
+        <p>Four loaded-looking dice. Every face is equally likely.<br class="desktop"> Pick a matchup and see what changes when you roll two.</p>
+      </div>
+      <aside class="cycle">
+        <p>THE ONE-DIE LOOP</p>
+        <div class="loop" aria-label="A beats B, B beats C, C beats D, D beats A">
+          <button type="button" data-pair="AB" aria-label="Compare A and B">A › B</button>
+          <button type="button" data-pair="BC" aria-label="Compare B and C">B › C</button>
+          <button type="button" data-pair="CD" aria-label="Compare C and D">C › D</button>
+          <button type="button" data-pair="DA" aria-label="Compare D and A">D › A</button>
+        </div>
+        <p>Each of these pairings starts at 2 in 3.</p>
+      </aside>
+    </section>
+
+    <div class="workbench">
+      <section class="table" aria-labelledby="matchup-title">
+        <div class="panel-head">
+          <h2 id="matchup-title">Matchup</h2>
+          <fieldset class="modes">
+            <legend class="sr-only">Dice per side</legend>
+            <label><input type="radio" name="count" value="1" checked><span>One die</span></label>
+            <label><input type="radio" name="count" value="2"><span>Two dice</span></label>
+          </fieldset>
+        </div>
+        <div class="matchup">
+          <div class="side" id="left-side">
+            <label for="left">LEFT SIDE</label>
+            <select id="left" aria-label="Left die"></select>
+            <div class="face-list" id="left-faces" aria-label="Left die face values"></div>
+            <div class="roll" id="left-roll" aria-hidden="true"></div>
+          </div>
+          <span class="versus" aria-hidden="true">vs</span>
+          <div class="side" id="right-side">
+            <label for="right">RIGHT SIDE</label>
+            <select id="right" aria-label="Right die"></select>
+            <div class="face-list" id="right-faces" aria-label="Right die face values"></div>
+            <div class="roll" id="right-roll" aria-hidden="true"></div>
+          </div>
+        </div>
+        <div class="roll-actions">
+          <button type="button" class="primary" id="roll-one">Roll once</button>
+          <button type="button" class="secondary" id="roll-batch">Roll 100</button>
+        </div>
+        <div class="sample">
+          <div><b id="sample-label">Observed</b><div id="observed" role="status">No rolls yet.</div></div>
+          <button type="button" id="reset" disabled>Reset</button>
+        </div>
+      </section>
+
+      <section class="analysis" aria-labelledby="odds-title">
+        <div class="panel-head"><h2 id="odds-title">Exact odds</h2><span id="total" class="mono"></span></div>
+        <div class="verdict" id="verdict" role="status"></div>
+        <div id="odds-bar" class="odds-bar" aria-hidden="true"></div>
+        <div class="stats" id="stats"></div>
+        <div class="chart-heading"><h3>Winning margin</h3><p>Left total minus right total</p></div>
+        <div id="chart" class="chart" role="list" aria-label="Distribution of score differences"></div>
+      </section>
+    </div>
+    <footer>Bradley Efron’s four dice <span aria-hidden="true">/</span> Higher total wins. Equal totals tie.</footer>
+  </main>
+</body>
+</html>
