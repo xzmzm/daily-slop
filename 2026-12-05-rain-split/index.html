@@ -1,0 +1,65 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#f1eee4">
+  <title>Rain Split</title>
+  <link rel="stylesheet" href="style.css">
+  <script src="app.js" defer></script>
+</head>
+<body>
+  <main>
+    <header class="masthead">
+      <a href="../">daily-slop</a>
+      <span>World Soil Day / 05 Dec 2026</span>
+    </header>
+    <div class="intro">
+      <h1>Rain Split<span>.</span></h1>
+      <p>Same storm, two soils. See how much rain sinks in and how much runs off.</p>
+    </div>
+
+    <div class="workbench">
+      <section class="controls" aria-labelledby="storm-heading">
+        <h2 id="storm-heading">Set the storm</h2>
+        <fieldset>
+          <legend>Rain intensity</legend>
+          <div class="options">
+            <label><input type="radio" name="storm" value="8"><span>Drizzle</span><small>8 mm/h</small></label>
+            <label><input type="radio" name="storm" value="24" checked><span>Shower</span><small>24 mm/h</small></label>
+            <label><input type="radio" name="storm" value="60"><span>Downpour</span><small>60 mm/h</small></label>
+          </div>
+        </fieldset>
+        <div class="timeline">
+          <label for="time">Elapsed time <output for="time" id="minute">30 / 30 min</output></label>
+          <input type="range" id="time" min="0" max="30" value="30" step="0.1">
+          <button id="play" type="button">Replay storm</button>
+        </div>
+        <div class="rain-total"><span>Rain per tray</span><strong id="rain">12.0 <small>mm</small></strong></div>
+      </section>
+      <div class="results">
+        <div class="samples">
+          <article class="sample" id="loose">
+            <header><h2>Loose soil</h2><p>Open pores</p></header>
+            <canvas width="624" height="340" aria-hidden="true"></canvas>
+            <div class="split" aria-hidden="true"><div class="infil-bar"></div><div class="runoff-bar"></div></div>
+            <dl><div><dt>Infiltrated</dt><dd class="infil"></dd></div><div><dt>Runoff</dt><dd class="runoff"></dd></div></dl>
+          </article>
+          <article class="sample" id="packed">
+            <header><h2>Compacted soil</h2><p>Compressed pores</p></header>
+            <canvas width="624" height="340" aria-hidden="true"></canvas>
+            <div class="split" aria-hidden="true"><div class="infil-bar"></div><div class="runoff-bar"></div></div>
+            <dl><div><dt>Infiltrated</dt><dd class="infil"></dd></div><div><dt>Runoff</dt><dd class="runoff"></dd></div></dl>
+          </article>
+        </div>
+        <p id="comparison"></p>
+      </div>
+    </div>
+
+    <footer>
+      <span>Illustrative model · 30-minute storms · Water depth in millimeters</span>
+      <a href="https://www.fao.org/world-soil-day/key-messages-2026/en">FAO World Soil Day ↗</a>
+    </footer>
+  </main>
+</body>
+</html>
