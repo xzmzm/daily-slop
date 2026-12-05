@@ -1,0 +1,150 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#f3efe6">
+  <title>Off-Center</title>
+  <link rel="stylesheet" href="style.css">
+  <script src="model.js" defer></script>
+  <script src="app.js" defer></script>
+</head>
+<body>
+  <main>
+    <header class="masthead">
+      <a href="../">daily-slop</a>
+      <span>National Microwave Oven Day / 06 Dec 2026</span>
+    </header>
+
+    <div class="intro">
+      <h1>Off-Center<span>.</span></h1>
+      <p>Put a bowl dead center on a microwave turntable and the middle spins in place on a cold node. Slide it toward the rim to sweep through the standing waves.</p>
+    </div>
+
+    <div class="workbench">
+      <section class="panel controls" aria-label="Microwave controls">
+        <div class="control-block">
+          <span class="label">Food</span>
+          <div class="segmented" role="radiogroup" aria-label="Food">
+            <label><input type="radio" name="dish" value="bowl" checked><span>Soup bowl</span></label>
+            <label><input type="radio" name="dish" value="chocolate"><span>Chocolate bar</span></label>
+          </div>
+        </div>
+
+        <div class="control-block">
+          <span class="label">Turntable</span>
+          <div class="segmented" role="radiogroup" aria-label="Turntable">
+            <label><input type="radio" name="spin" value="on" checked><span>Spinning</span></label>
+            <label><input type="radio" name="spin" value="off"><span>Stopped</span></label>
+          </div>
+        </div>
+
+        <div class="control-block" id="offset-block">
+          <div class="label-row">
+            <label class="label" for="offset">Bowl offset</label>
+            <output id="offset-out" for="offset">0.0 cm</output>
+          </div>
+          <input type="range" id="offset" min="0" max="9" step="0.1" value="0">
+          <div class="presets">
+            <button type="button" class="preset" data-offset="0">Center</button>
+            <button type="button" class="preset" data-offset="6">Mid · 6 cm</button>
+            <button type="button" class="preset" data-offset="9">Rim · 9 cm</button>
+          </div>
+        </div>
+
+        <div class="control-block">
+          <div class="label-row">
+            <label class="label" for="time">Cook timer</label>
+            <output id="time-out" for="time">60.0 s</output>
+          </div>
+          <input type="range" id="time" min="0" max="60" step="0.5" value="60">
+          <button type="button" id="play" class="primary-btn">Replay 60 s cook</button>
+        </div>
+
+        <label class="toggle-row">
+          <input type="checkbox" id="show-field" checked>
+          <span>Show 2.45 GHz standing waves</span>
+        </label>
+
+        <div class="legend-scale" aria-hidden="true">
+          <span class="label">Temperature</span>
+          <div class="scale-bar"></div>
+          <div class="scale-ticks">
+            <span>20 °C</span>
+            <span>50 °C</span>
+            <span>75 °C</span>
+            <span>100 °C</span>
+          </div>
+        </div>
+      </section>
+
+      <section class="panel stage-panel" aria-label="Microwave cavity">
+        <div class="panel-head">
+          <h2>Cavity top view</h2>
+          <span class="mono-meta" id="cavity-meta">38.2 × 31.8 cm · 2.45 GHz · 5 RPM</span>
+        </div>
+        <div class="canvas-wrap">
+          <canvas id="cavity-canvas" width="640" height="532" aria-label="Top-down view of microwave cavity and rotating turntable"></canvas>
+        </div>
+        <p class="stage-hint" id="stage-hint">Drag the bowl on the turntable to change its radius from the center axle.</p>
+      </section>
+
+      <section class="panel inspector-panel" aria-label="Thermal analysis">
+        <div class="panel-head">
+          <h2 id="inspector-title">Bowl thermal map</h2>
+          <span class="mono-meta" id="probe-readout">Hover to probe</span>
+        </div>
+
+        <div class="inspector-visuals">
+          <canvas id="detail-canvas" width="340" height="172" aria-label="Thermal close-up"></canvas>
+        </div>
+
+        <div class="spread-meter">
+          <div class="label-row">
+            <span class="label">Range (20–100 °C)</span>
+            <span class="mono-meta" id="avg-readout">Avg 69.7 °C</span>
+          </div>
+          <div class="meter-track" aria-hidden="true">
+            <div class="meter-span" id="meter-span"></div>
+            <div class="meter-center" id="meter-center" title="Center temperature"></div>
+          </div>
+        </div>
+
+        <dl class="stats">
+          <div>
+            <dt id="stat-center-label">Bowl center</dt>
+            <dd id="stat-center">32.3 °C</dd>
+          </div>
+          <div>
+            <dt>Spread ΔT</dt>
+            <dd id="stat-spread" class="accent">47.9 °C</dd>
+          </div>
+          <div>
+            <dt>Coldest</dt>
+            <dd id="stat-min" class="cool">32.3 °C</dd>
+          </div>
+          <div>
+            <dt>Hottest</dt>
+            <dd id="stat-max" class="hot">80.2 °C</dd>
+          </div>
+        </dl>
+
+        <div class="radial-block">
+          <div class="label-row">
+            <span class="label" id="radial-label">Turn-averaged heat by radius</span>
+            <span class="mono-meta" id="footprint-meta">0.0–4.5 cm</span>
+          </div>
+          <canvas id="radial-canvas" width="340" height="82" aria-label="Radial heating curve across turntable"></canvas>
+        </div>
+
+        <p class="verdict" id="verdict"></p>
+      </section>
+    </div>
+
+    <footer>
+      <span>Idealized 2.45 GHz rectangular cavity (TE₆₀₁ + TE₀₅₁) · 28 cm turntable · 9 cm bowl · boiling capped at 100 °C</span>
+      <span>λ = 12.24 cm · λg/2 = 6.37 cm</span>
+    </footer>
+  </main>
+</body>
+</html>
