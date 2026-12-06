@@ -1,0 +1,131 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#f3efe5">
+  <title>Late Moon</title>
+  <link rel="stylesheet" href="style.css">
+  <script src="model.js" defer></script>
+  <script src="app.js" defer></script>
+</head>
+<body>
+  <main>
+    <header class="masthead">
+      <a href="../">daily-slop</a>
+      <span>Rømer’s Speed of Light · 350 Years / 07 Dec 1676 – 2026</span>
+    </header>
+
+    <div class="intro">
+      <h1>Late Moon<span>.</span></h1>
+      <p>Set an eclipse timetable for Jupiter’s moon Io when Earth is closest, then drag Earth around its orbit: every extra astronomical unit adds eight minutes of light travel.</p>
+    </div>
+
+    <div class="workbench">
+      <section class="panel controls" aria-label="Observatory controls">
+        <div class="control-block">
+          <span class="label">Light-speed law</span>
+          <div class="segmented" role="radiogroup" aria-label="Light-speed law">
+            <label><input type="radio" name="law" value="modern" checked><span>Modern c</span></label>
+            <label><input type="radio" name="law" value="romer"><span>Rømer 1676</span></label>
+            <label><input type="radio" name="law" value="infinite"><span>Instant ∞</span></label>
+          </div>
+        </div>
+
+        <div class="control-block">
+          <div class="label-row">
+            <label class="label" for="phi">Earth synodic angle</label>
+            <output id="phi-out" for="phi">96.0° · G</output>
+          </div>
+          <input type="range" id="phi" min="0" max="360" step="0.5" value="96">
+          <div class="presets">
+            <button type="button" class="preset" data-phi="0">Opp · E</button>
+            <button type="button" class="preset" data-phi="38">Aug · F</button>
+            <button type="button" class="preset is-active" data-phi="96">9 Nov · G</button>
+            <button type="button" class="preset" data-phi="264">Morn · K</button>
+          </div>
+          <button type="button" id="play-year" class="secondary-btn">Sweep 399-day synodic year</button>
+        </div>
+
+        <div class="control-block">
+          <div class="label-row">
+            <label class="label" for="watch">Eyepiece clock</label>
+            <output id="watch-out" for="watch">+10.0 min</output>
+          </div>
+          <input type="range" id="watch" min="-4" max="24" step="0.1" value="10">
+          <button type="button" id="play-eclipse" class="primary-btn">Replay eclipse in eyepiece</button>
+        </div>
+
+        <label class="toggle-row">
+          <input type="checkbox" id="show-cones" checked>
+          <span>Show 1676 stations (A–K)</span>
+        </label>
+
+        <div class="legend-block" aria-hidden="true">
+          <span class="label">Half-orbit regime</span>
+          <div class="regime-key">
+            <span><i class="swatch rec"></i>Receding (E→G→H): Emersion D</span>
+            <span><i class="swatch app"></i>Approaching (H→K→E): Immersion C</span>
+          </div>
+        </div>
+      </section>
+
+      <section class="panel stage-panel" aria-label="Heliocentric geometry">
+        <div class="panel-head">
+          <h2>Heliocentric sightline &amp; shadow cone</h2>
+          <span class="mono-meta" id="orbit-meta">d = 5.40 AU · +1.20 AU vs opposition</span>
+        </div>
+        <div class="canvas-wrap">
+          <canvas id="orbit-canvas" width="650" height="528" aria-label="Diagram of Sun, Earth's orbit, Jupiter's shadow cone, and light travel path"></canvas>
+        </div>
+        <p class="stage-hint" id="stage-hint">Drag Earth around its 1 AU orbit to change the distance to Jupiter and flip which shadow edge is visible.</p>
+      </section>
+
+      <section class="panel inspector-panel" aria-label="Paris Observatory eyepiece and O minus C curve">
+        <div class="panel-head">
+          <h2 id="eyepiece-title">Paris eyepiece · Emersion D</h2>
+          <span class="mono-meta" id="clock-readout">Clock 17:35:45</span>
+        </div>
+
+        <div class="inspector-visuals">
+          <canvas id="eyepiece-canvas" width="352" height="172" aria-label="Telescope view of Jupiter, its shadow cone, predicted Io, and observed Io"></canvas>
+        </div>
+
+        <dl class="stats">
+          <div>
+            <dt>Delay vs opposition</dt>
+            <dd id="stat-delay" class="accent">+9m 57s</dd>
+          </div>
+          <div>
+            <dt>Per-orbit drift (42.5 h)</dt>
+            <dd id="stat-drift">+13.6 s</dd>
+          </div>
+          <div>
+            <dt>Earth–Jupiter span</dt>
+            <dd id="stat-dist">5.40 AU</dd>
+          </div>
+          <div>
+            <dt>40-orbit run shift</dt>
+            <dd id="stat-forty" class="cool">+6m 48s</dd>
+          </div>
+        </dl>
+
+        <div class="curve-block">
+          <div class="label-row">
+            <span class="label">Lag O − C (399 d)</span>
+            <span class="mono-meta" id="law-meta">299,792 km/s · 16m 38s</span>
+          </div>
+          <canvas id="curve-canvas" width="352" height="92" aria-label="Cumulative eclipse delay curve from opposition to conjunction and back"></canvas>
+        </div>
+
+        <p class="verdict" id="verdict"></p>
+      </section>
+    </div>
+
+    <footer>
+      <span>Journal des sçavans, 7 Dec 1676 · Io synodic period 42h 27m 33.5s · Jupiter 5.20 AU (shadow schematic enlarged)</span>
+      <span>1 AU = 499.0 s (Modern) · 660.0 s (Rømer 1676)</span>
+    </footer>
+  </main>
+</body>
+</html>
