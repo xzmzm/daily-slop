@@ -1,0 +1,145 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#f3eee3">
+  <title>Flat Step</title>
+  <link rel="stylesheet" href="style.css">
+  <script src="model.js" defer></script>
+  <script src="app.js" defer></script>
+</head>
+<body>
+  <main>
+    <header class="masthead">
+      <a href="../" target="_top">daily-slop</a>
+      <span>Chebyshev’s Plantigrade Machine · 1878 Paris / 08 Dec 1894</span>
+    </header>
+
+    <div class="intro">
+      <h1>Flat Step<span>.</span></h1>
+      <p>Turn one rotary crank into a level, wheel-free stride: Pafnuty Chebyshev’s 1878 lambda linkage holds its wooden sole within a millimeter of flat across more than half a turn.</p>
+    </div>
+
+    <div class="workbench">
+      <section class="panel controls" aria-label="Linkage workshop controls">
+        <div class="control-block">
+          <span class="label">Leg mounting</span>
+          <div class="segmented" role="radiogroup" aria-label="Leg mounting">
+            <label><input type="radio" name="mounting" value="stirrup" checked><span>1878 Stirrup</span></label>
+            <label><input type="radio" name="mounting" value="direct"><span>Naive Downward</span></label>
+          </div>
+        </div>
+
+        <div class="control-block">
+          <span class="label">Workshop presets</span>
+          <div class="presets">
+            <button type="button" class="preset is-active" data-preset="paris1878">1878 Paris</button>
+            <button type="button" class="preset" data-preset="wide">Wide Base</button>
+            <button type="button" class="preset" data-preset="shorttoe">Short Toe</button>
+            <button type="button" class="preset" data-preset="jam">Taut Lockup</button>
+          </div>
+        </div>
+
+        <div class="control-block">
+          <div class="label-row">
+            <label class="label" for="param-d">Pivot base d</label>
+            <output id="d-out" for="param-d">2.00 a</output>
+          </div>
+          <input type="range" id="param-d" min="1.40" max="2.55" step="0.01" value="2.00">
+        </div>
+
+        <div class="control-block">
+          <div class="label-row">
+            <label class="label" for="param-L">Arm &amp; rocker L</label>
+            <output id="L-out" for="param-L">2.50 a</output>
+          </div>
+          <input type="range" id="param-L" min="1.55" max="3.10" step="0.01" value="2.50">
+        </div>
+
+        <div class="control-block">
+          <div class="label-row">
+            <label class="label" for="param-ext">Toe ratio CP/AC</label>
+            <output id="ext-out" for="param-ext">1.00× · 2.50a</output>
+          </div>
+          <input type="range" id="param-ext" min="0.55" max="1.45" step="0.01" value="1.00">
+        </div>
+
+        <div class="control-block">
+          <div class="label-row">
+            <label class="label" for="theta">Crank angle θ</label>
+            <output id="theta-out" for="theta">135°</output>
+          </div>
+          <input type="range" id="theta" min="0" max="360" step="0.5" value="135">
+          <button type="button" id="toggle-play" class="primary-btn">Pause crank drive</button>
+        </div>
+
+        <label class="toggle-row">
+          <input type="checkbox" id="show-pair" checked>
+          <span>Opposed ski pair (θ + 180°)</span>
+        </label>
+      </section>
+
+      <section class="panel stage-panel" aria-label="Plantigrade linkage elevation">
+        <div class="panel-head">
+          <h2>Plantigrade carriage &amp; λ-locus</h2>
+          <span class="mono-meta" id="ratio-meta">r : d : L : CP = 1 : 2.00 : 2.50 : 2.50</span>
+        </div>
+        <div class="canvas-wrap">
+          <canvas id="linkage-canvas" width="660" height="546" aria-label="Animated elevation of Chebyshev's lambda linkage, hanging ski frame, and rolling floor"></canvas>
+        </div>
+        <p class="stage-hint" id="stage-hint">Drag crank pin A on the wheel (or scrub the bars) — upward λ-tips put the flat chord on the bottom so the hanging ski lifts clean off the floor.</p>
+      </section>
+
+      <section class="panel inspector-panel" aria-label="Equioscillation and ride diagnostics">
+        <div class="panel-head">
+          <h2 id="ride-title">Three-touch stance</h2>
+          <span class="mono-meta" id="phase-readout">θ = 135° · Ski A stance</span>
+        </div>
+
+        <div class="chart-block">
+          <div class="label-row">
+            <span class="label">Full turn · Lift &amp; deck ΔY</span>
+            <span class="mono-meta" id="trace-meta">0°–360° · mm</span>
+          </div>
+          <canvas id="trace-canvas" width="356" height="162" aria-label="Foot clearance curves for Ski A and Ski B plus carriage bounce across 360 degrees"></canvas>
+        </div>
+
+        <dl class="stats">
+          <div>
+            <dt>Carriage bounce</dt>
+            <dd id="stat-bounce" class="accent">0.98 mm</dd>
+          </div>
+          <div>
+            <dt>Flat stance (≤2 mm)</dt>
+            <dd id="stat-duty">60.8%</dd>
+          </div>
+          <div>
+            <dt>Handoff overlap</dt>
+            <dd id="stat-overlap" class="good">39.0° / step</dd>
+          </div>
+          <div>
+            <dt>Swing clearance</dt>
+            <dd id="stat-lift" class="cool">89.9 mm</dd>
+          </div>
+        </dl>
+
+        <div class="chart-block">
+          <div class="label-row">
+            <span class="label">Stance magnifier (70° → 290°)</span>
+            <span class="mono-meta" id="ripple-meta">W-curve · 0.98 mm peak</span>
+          </div>
+          <canvas id="ripple-canvas" width="356" height="94" aria-label="Magnified vertical ripple during stance showing Chebyshev three-touch equioscillation"></canvas>
+        </div>
+
+        <p class="verdict" id="verdict"></p>
+      </section>
+    </div>
+
+    <footer>
+      <span>Paris Exposition Universelle, 1878 (Polytechnic Museum № 19472) · Crank r = 1.00 a = 100 mm</span>
+      <span>Equioscillation touches: θ = 90°, 180°, 270° · Arch peak 2√6 a = 4.899 a</span>
+    </footer>
+  </main>
+</body>
+</html>

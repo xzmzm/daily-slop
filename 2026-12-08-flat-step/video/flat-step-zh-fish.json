@@ -1,0 +1,18 @@
+{
+  "output": "/Users/hm/prj/daily-slop/2026-12-08-flat-step/video/flat-step-zh-fish.mp4",
+  "provider": "Fish Audio REST API",
+  "model": "s2.1-pro-free",
+  "voice_id": "95d2e56952b446189d6160a821a08707",
+  "segment_durations": [
+    3.787755,
+    11.859592,
+    13.949388,
+    11.62449,
+    11.572245,
+    10.292245,
+    9.665306
+  ],
+  "video_duration": 77.11102,
+  "fps": 15,
+  "resolution": "1920x1080"
+}

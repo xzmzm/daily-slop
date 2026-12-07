@@ -1,0 +1,368 @@
+:root {
+  color-scheme: light;
+  --paper: #f3eee3;
+  --panel: #fbf8f1;
+  --vellum: #f8f3e7;
+  --ink: #1b2228;
+  --muted: #586068;
+  --line: #d4cbb9;
+  --accent: #bf4626;
+  --accent-soft: #f5e2da;
+  --cool: #245d7a;
+  --cool-soft: #ddebf2;
+  --good: #236c51;
+  --good-soft: #dceee6;
+  --brass: #b07822;
+  --wood: #8b5e34;
+  font: 15px/1.44 system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+  background: var(--paper);
+  color: var(--ink);
+}
+
+* {
+  box-sizing: border-box;
+}
+
+body {
+  margin: 0;
+  background: var(--paper);
+}
+
+main {
+  max-width: 1380px;
+  width: calc(100% - 48px);
+  margin: 0 auto;
+  padding-bottom: 10px;
+}
+
+a {
+  color: inherit;
+  text-underline-offset: 4px;
+}
+
+h1, h2, p, dl, dd {
+  margin: 0;
+}
+
+.masthead,
+footer {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 12px;
+  padding: 9px 0;
+  color: var(--muted);
+  font: 0.74rem/1.35 ui-monospace, SFMono-Regular, Menlo, monospace;
+}
+
+.masthead {
+  border-bottom: 1px solid var(--line);
+}
+
+.masthead a {
+  font-weight: 700;
+  color: var(--ink);
+}
+
+.intro {
+  display: flex;
+  align-items: baseline;
+  justify-content: space-between;
+  gap: 24px;
+  padding: 11px 0 10px;
+}
+
+h1 {
+  font: 700 clamp(2.4rem, 4.1vw, 3.55rem)/0.94 Georgia, "Times New Roman", serif;
+  letter-spacing: -0.04em;
+  white-space: nowrap;
+}
+
+h1 span {
+  color: var(--accent);
+}
+
+.intro p {
+  max-width: 720px;
+  font-size: 0.96rem;
+  color: var(--muted);
+  line-height: 1.44;
+}
+
+.workbench {
+  display: grid;
+  grid-template-columns: 266px minmax(0, 1.32fr) minmax(324px, 0.95fr);
+  gap: 14px;
+  align-items: stretch;
+}
+
+.panel {
+  background: var(--panel);
+  border: 1px solid var(--line);
+  border-radius: 6px;
+  padding: 12px 14px;
+  display: flex;
+  flex-direction: column;
+}
+
+.controls {
+  gap: 10px;
+}
+
+.control-block {
+  display: flex;
+  flex-direction: column;
+  gap: 5px;
+}
+
+.label,
+dt {
+  font-size: 0.70rem;
+  font-weight: 700;
+  letter-spacing: 0.055em;
+  text-transform: uppercase;
+  color: var(--muted);
+}
+
+.label-row {
+  display: flex;
+  justify-content: space-between;
+  align-items: baseline;
+  gap: 8px;
+}
+
+output,
+.mono-meta {
+  font: 600 0.74rem/1.2 ui-monospace, SFMono-Regular, Menlo, monospace;
+  color: var(--ink);
+}
+
+.mono-meta {
+  color: var(--muted);
+}
+
+.segmented {
+  display: grid;
+  grid-template-columns: repeat(2, 1fr);
+  border: 1px solid var(--line);
+  border-radius: 5px;
+  overflow: hidden;
+  background: var(--paper);
+}
+
+.segmented label {
+  cursor: pointer;
+  text-align: center;
+}
+
+.segmented input {
+  position: absolute;
+  opacity: 0;
+  pointer-events: none;
+}
+
+.segmented span {
+  display: block;
+  padding: 6px 4px;
+  font-size: 0.76rem;
+  font-weight: 600;
+  color: var(--muted);
+  border-right: 1px solid var(--line);
+}
+
+.segmented label:last-child span {
+  border-right: 0;
+}
+
+.segmented input:checked + span {
+  background: var(--ink);
+  color: var(--panel);
+}
+
+input[type="range"] {
+  width: 100%;
+  margin: 1px 0;
+  accent-color: var(--accent);
+  cursor: pointer;
+}
+
+.presets {
+  display: grid;
+  grid-template-columns: repeat(2, 1fr);
+  gap: 5px;
+}
+
+button {
+  font: inherit;
+  cursor: pointer;
+  border-radius: 5px;
+  border: 1px solid var(--line);
+  background: var(--paper);
+  color: var(--ink);
+}
+
+.preset {
+  padding: 5px 6px;
+  font: 600 0.74rem/1.2 ui-monospace, SFMono-Regular, Menlo, monospace;
+}
+
+.preset:hover,
+.secondary-btn:hover {
+  border-color: var(--ink);
+}
+
+.preset.is-active {
+  background: var(--accent-soft);
+  border-color: var(--accent);
+  color: var(--accent);
+}
+
+.primary-btn {
+  padding: 7px 10px;
+  font-size: 0.80rem;
+  font-weight: 600;
+  background: var(--accent);
+  border-color: var(--accent);
+  color: #fff;
+  margin-top: 2px;
+}
+
+.primary-btn:hover {
+  background: #a53a1e;
+}
+
+.primary-btn.is-paused {
+  background: var(--ink);
+  border-color: var(--ink);
+}
+
+.toggle-row {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  font-size: 0.81rem;
+  color: var(--ink);
+  cursor: pointer;
+  padding-top: 4px;
+  margin-top: auto;
+  border-top: 1px solid var(--line);
+}
+
+.toggle-row input {
+  accent-color: var(--cool);
+}
+
+.stage-panel,
+.inspector-panel {
+  gap: 9px;
+}
+
+.panel-head {
+  display: flex;
+  justify-content: space-between;
+  align-items: baseline;
+  gap: 8px;
+}
+
+.panel-head h2 {
+  font: 700 1.02rem/1.2 Georgia, "Times New Roman", serif;
+}
+
+.canvas-wrap {
+  position: relative;
+  flex: 1;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  background: var(--vellum);
+  border-radius: 5px;
+  overflow: hidden;
+  border: 1px solid var(--line);
+}
+
+#linkage-canvas {
+  display: block;
+  width: 100%;
+  height: auto;
+  touch-action: none;
+  cursor: grab;
+}
+
+#linkage-canvas:active {
+  cursor: grabbing;
+}
+
+.stage-hint {
+  font-size: 0.79rem;
+  color: var(--muted);
+}
+
+.chart-block {
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+}
+
+#trace-canvas,
+#ripple-canvas {
+  display: block;
+  width: 100%;
+  height: auto;
+  border-radius: 5px;
+  border: 1px solid var(--line);
+  background: var(--vellum);
+}
+
+.stats {
+  display: grid;
+  grid-template-columns: repeat(2, 1fr);
+  gap: 7px;
+}
+
+.stats > div {
+  background: var(--paper);
+  border: 1px solid var(--line);
+  border-radius: 5px;
+  padding: 6px 9px;
+}
+
+dd {
+  margin-top: 2px;
+  font: 700 1.04rem/1.2 ui-monospace, SFMono-Regular, Menlo, monospace;
+}
+
+dd.accent {
+  color: var(--accent);
+}
+
+dd.cool {
+  color: var(--cool);
+}
+
+dd.good {
+  color: var(--good);
+}
+
+.verdict {
+  margin-top: auto;
+  padding: 8px 10px;
+  border-radius: 5px;
+  background: var(--paper);
+  border-left: 3px solid var(--accent);
+  font-size: 0.80rem;
+  line-height: 1.42;
+  color: var(--ink);
+}
+
+@media (max-width: 1080px) {
+  main {
+    width: calc(100% - 28px);
+  }
+  .intro {
+    flex-direction: column;
+    gap: 6px;
+  }
+  .workbench {
+    grid-template-columns: 1fr;
+  }
+}
