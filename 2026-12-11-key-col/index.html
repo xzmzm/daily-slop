@@ -1,0 +1,34 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Key Col · A mountain prominence atlas</title>
+<link rel="stylesheet" href="style.css">
+<script defer src="terrain.js"></script><script defer src="app.js"></script>
+</head>
+<body>
+<main>
+<header><span><svg aria-hidden="true" width="42" height="28" viewBox="0 0 42 28"><path d="m1 25 13-19 6 9 7-13 14 23Z" fill="none" stroke="currentColor" stroke-width="2"/><path d="m21 14 5 1 3-4 5 5-7-14Z" fill="currentColor"/></svg> Field atlas</span><time datetime="2026-12-11">International Mountain Day &nbsp; / &nbsp; 11 December</time></header>
+<div class="intro"><h1>Key Col</h1><p>How far must you descend before you can climb a higher mountain? Flood the valleys to find the last pass that connects a summit to higher ground.</p></div>
+<div class="atlas">
+<figure>
+<div class="map">
+<canvas width="962" height="642" aria-label="Contour map of four fictional mountains. Gold marks the dry land reachable from the selected summit. Use the summit buttons and water slider beside the map."></canvas>
+<div id="markers"></div>
+<div class="north" aria-hidden="true">N<svg viewBox="0 0 24 38"><path d="M12 1 22 35 12 27 2 35Z" fill="#18332e"/><path d="M12 6v19l7 6Z" fill="white"/></svg></div>
+</div>
+<figcaption><span><i class="land"></i>Connected land</span><span><i class="ring"></i>Key pass</span><span><i class="wave"></i>Water</span><span>100 m contours</span></figcaption>
+</figure>
+<section aria-label="Explore prominence">
+<h2>Choose a summit</h2>
+<div class="picks" role="group" aria-label="Summit"><button data-peak="1">Flint</button><button data-peak="0">Alder</button><button data-peak="2">Pike</button></div>
+<div class="measure"><h2 id="metric">Prominence</h2><strong id="rise"></strong><p id="math"></p></div>
+<div class="water"><label for="water">Water level</label><output id="metres" for="water"></output></div>
+<input id="water" type="range" min="0" max="2100" step="1" value="780">
+<div class="steps"><button id="join">At pass</button><button id="above">1 m above</button><button id="summit">Summit</button></div>
+<p id="status" role="status"></p>
+</section>
+</div>
+<footer><p>Crown is the highest point in this fictional range. The other three summits each have a key pass, also called a <em>col</em>.</p><details><summary>How to read the map</summary><p>Lower the water until the gold land first touches higher ground. The lowest point on that connection is the key col. Subtract its height from the summit to get the mountain’s prominence.</p><p>Cells exactly at water level count as dry. Raise the water one metre above the pass and the connection breaks. Summit markers stay in place even under water.</p></details></footer>
+</main>
+</body></html>

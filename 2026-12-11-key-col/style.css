@@ -1,0 +1,54 @@
+*{box-sizing:border-box}
+:root{--ink:#18332e;--paper:#f7f5ea;--rule:#b6bcaa;--red:#b73e24}
+body{margin:0;background:var(--paper);color:var(--ink);font:16px/1.48 Arial,Helvetica,sans-serif}
+main{width:min(93%,1340px);margin:auto}
+header,header span,.intro,.water,figcaption,footer{display:flex;align-items:center;justify-content:space-between;gap:16px}
+header,h2,.water label,.north{font:bold 12px/1.4 Arial,sans-serif;letter-spacing:.15em;text-transform:uppercase}
+header{padding:18px 0 14px;border-bottom:1px solid var(--ink)}
+header span{gap:12px}time{font-weight:500}
+.intro{justify-content:flex-start;gap:clamp(24px,6vw,96px);padding:18px 0 24px}
+h1{margin:0;font:normal clamp(65px,7.6vw,110px)/1 Georgia,serif;letter-spacing:-.045em;word-spacing:.06em;white-space:nowrap}
+p,h2,figure{margin:0}.intro p{max-width:620px;font:clamp(17px,1.58vw,23px)/1.38 Georgia,serif}
+.atlas{display:grid;grid-template-columns:minmax(0,2.15fr) minmax(330px,1fr);gap:clamp(22px,3vw,46px)}
+.map{position:relative;border:1px solid var(--ink);isolation:isolate}
+canvas{width:100%;display:block}
+.north{position:absolute;right:3%;top:5%;text-align:center}.north svg{display:block;width:24px}
+.pin,.pass{position:absolute;transform:translate(-50%,-50%);pointer-events:none}
+.pin:before{content:'';display:block;border-left:9px solid transparent;border-right:9px solid transparent;border-bottom:17px solid var(--ink);filter:drop-shadow(0 0 2px white)}
+.pin.active:before{border-bottom-color:#bf351e}
+.pin b{position:absolute;top:21px;left:50%;transform:translateX(-50%);white-space:nowrap;background:#fffcebeb;border:1px solid #364e40;padding:3px 7px;font:bold 16px Georgia,serif}
+.pin.active b{background:var(--ink);color:white}
+.pin small{font:12px Arial,sans-serif;margin-left:6px}
+.pass{border:4px solid var(--red);border-radius:50%;width:19px;height:19px;box-shadow:0 0 0 2px #fff9df,inset 0 0 0 2px #fff9df}
+figcaption{justify-content:flex-start;flex-wrap:wrap;padding:12px 0;font-size:13px}
+figcaption span:last-child{margin-left:auto}
+i{display:inline-block;vertical-align:middle;width:15px;height:15px;margin-right:7px;border:1px solid #516b60}
+.land{background:#eab456}.wave{background:#7fc3d9}.ring{border:3px solid var(--red);border-radius:50%}
+section{padding-top:4px}
+button{font:600 15px Arial,sans-serif;color:var(--ink);border:1px solid #859182;background:transparent;border-radius:4px;min-height:44px;padding:8px 6px;cursor:pointer}
+button:hover{box-shadow:inset 0 0 0 1px currentColor}
+:focus-visible{outline:3px solid #bd5228;outline-offset:3px}
+.picks,.steps{display:grid;grid-template-columns:repeat(3,1fr);gap:7px;margin:12px 0 0}
+.picks button{font:21px Georgia,serif}
+[aria-pressed=true]{background:var(--ink);color:white}
+.measure{margin:24px 0 21px;padding:22px 0;border:solid var(--rule);border-width:1px 0}
+#rise{display:block;font:normal clamp(50px,5vw,80px)/1.23 Georgia,serif;letter-spacing:-.04em;color:var(--red)}
+#math{font-size:16px}
+output{font:bold 22px Georgia,serif;font-variant-numeric:tabular-nums}
+input{display:block;width:100%;margin:5px 0;height:31px;accent-color:#17667b;cursor:pointer}
+.steps{margin-top:4px}
+#status{margin-top:17px;min-height:3em;font:18px/1.45 Georgia,serif}
+footer{margin-top:12px;padding:16px 0 32px;border-top:1px solid var(--rule);align-items:flex-start;font-size:14px}
+footer>p{max-width:700px}details{max-width:430px}summary{cursor:pointer;text-align:right;font-weight:bold}details p{margin-top:10px}
+@media(max-width:1000px){.pin b{font-size:14px}.pin small{display:block;margin:0}.measure{margin:15px 0;padding:12px 0}figcaption span:last-child{margin-left:0}}
+@media(max-width:800px){
+header{font-size:10px;letter-spacing:.06em}header span{gap:6px;white-space:nowrap}header svg{width:30px}time{text-align:right}
+.intro,.atlas,footer{display:block}.intro{padding:14px 0}.intro p{margin-top:9px}
+.pin b{font-size:12px;top:15px;padding:2px 4px}.pin small{font-size:10px}.pin:before{border-width:0 6px 12px}
+.north svg{width:15px}.pass{width:14px;height:14px;border-width:3px}
+figcaption{font-size:11px;gap:7px}i{width:11px;height:11px;margin-right:3px}
+.measure{display:grid;grid-template-columns:1fr auto;align-items:center;gap:3px}#rise{grid-column:2;grid-row:1/3;font-size:38px}#math{font-size:13px}
+summary{text-align:left;margin-top:12px}
+}
+.pin.selectable,.pin.selectable b{pointer-events:auto;cursor:pointer}
+.pin.selectable:hover b{outline:2px solid var(--red)}
