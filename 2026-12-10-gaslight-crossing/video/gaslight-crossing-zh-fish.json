@@ -1,0 +1,19 @@
+{
+  "output": "/Users/hm/prj/daily-slop/2026-12-10-gaslight-crossing/video/gaslight-crossing-zh-fish.mp4",
+  "provider": "Fish Audio REST API",
+  "model": "s2.1-pro-free",
+  "voice_id": "95d2e56952b446189d6160a821a08707",
+  "segment_durations": [
+    4.388571,
+    9.822041,
+    5.355102,
+    5.276735,
+    4.702041,
+    6.713469,
+    3.317551,
+    5.642449
+  ],
+  "video_duration": 49.477959,
+  "fps": 15,
+  "resolution": "1920x1080"
+}

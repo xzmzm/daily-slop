@@ -1,0 +1,34 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Gaslight Crossing · Westminster, 1868</title>
+<link rel="stylesheet" href="style.css">
+<script defer src="model.js"></script><script defer src="scene.js"></script><script defer src="app.js"></script>
+</head>
+<body>
+<main>
+<header><span>Westminster, London</span><span class="ornament" aria-hidden="true">◆</span><time datetime="1868-12-10">10 December 1868</time></header>
+<div class="heading">
+<div><h1>Gaslight Crossing</h1><p>Work the signal outside Parliament. Get 8 walkers and 5 horse cabs across with the shortest wait you can.</p></div>
+<div class="light" role="group" aria-label="Street lighting"><button id="day" aria-pressed="false">☼ &nbsp;Day</button><button id="night" aria-pressed="true">☾ &nbsp;Night</button></div>
+</div>
+<div class="stage"><canvas width="2400" height="860" aria-label="Westminster street. A constable works two red semaphore arms. Horse cabs travel from the left, pedestrians cross from the near pavement."></canvas></div>
+<section class="desk" aria-label="Signal controls">
+<div class="levers">
+<button id="stop" aria-pressed="true"><i></i><span>Stop<small>Let walkers cross</small></span></button>
+<button id="caution" aria-pressed="false"><i></i><span>Caution<small>Let cabs pass</small></span></button>
+</div>
+<dl>
+<div><dt>Walkers across</dt><dd id="people">0 / 8</dd></div>
+<div><dt>Cabs past</dt><dd id="cabs">0 / 5</dd></div>
+<div><dt>Longest wait</dt><dd id="worst">0.0 s</dd></div>
+</dl>
+<div class="tools"><button id="pause" disabled>Pause</button><button id="reset">Restart</button></div>
+</section>
+<div class="report"><strong id="message" role="status">Choose Stop or Caution to begin your shift.</strong><span id="queue"></span></div>
+<details><summary>How the crossing works</summary>
+<p>In December 1868 a police officer operated a street signal here. Level arms meant stop. Lowered arms meant proceed with caution. After dark a gas lamp showed red or green.</p>
+<p>Choose either signal to start. Anyone already in the road finishes crossing before the other group sets off. The longest wait runs from each arrival until that traveller enters the crossing. Try a different rhythm on restart. The arrivals, timings and street view are invented for the game.</p></details>
+</main>
+</body></html>
