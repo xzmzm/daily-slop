@@ -63,3 +63,10 @@ when re-rendering an older project; existing videos retain their original voice.
 See `2026-09-08-line-break/video/render_video.py` for an adapter that reuses
 cattery's caption, cursor and encoding helpers. Build directories are created
 beside the adapter and must be moved to Trash after verification.
+
+For pages animated with `requestAnimationFrame`, the optional
+`timeline_capture.py` helper advances the page clock once per recorded frame.
+Pass subtitle-relative click times to `record`. It checks the click targets,
+parks the cursor between clicks and uses the shared caption overlay. See
+`2026-12-09-two-wheels/video/render_video.py` for an example. Run it through
+the Fish entry point above so the sibling capture helpers are on the import path.

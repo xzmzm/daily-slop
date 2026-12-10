@@ -1,0 +1,70 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Two Wheels · The wooden mouse</title>
+<link rel="stylesheet" href="style.css">
+<script defer src="motion.js"></script><script defer src="app.js"></script>
+</head>
+<body>
+<main>
+<header><span><svg width="30" height="25" viewBox="0 0 30 25" aria-hidden="true"><path d="M3 1v22h25M3 23 24 2M15 2h9v9" fill="none" stroke="currentColor" stroke-width="3"/></svg> Input devices</span><time datetime="1968-12-09">San Francisco &nbsp; / &nbsp; 09 Dec 1968</time></header>
+<section class="intro"><h1>Two Wheels</h1><p>Inside the first computer mouse, one wheel measured sideways travel and the other measured forward travel. Switch one off and try drawing a house.</p></section>
+<div class="bench">
+<section class="device">
+<h2><b>01</b> The wooden mouse</h2>
+<svg id="mouse" viewBox="0 0 520 350" role="img" aria-label="Exploded drawing of a single-button wooden mouse above two perpendicular metal tracking wheels. Their marks turn with movement.">
+<defs>
+ <linearGradient id="top" x2=".8" y2="1"><stop stop-color="#ffca82"/><stop offset=".52" stop-color="#d88c49"/><stop offset="1" stop-color="#bf6b34"/></linearGradient>
+ <linearGradient id="front"><stop stop-color="#ad5325"/><stop offset=".58" stop-color="#cb783b"/><stop offset="1" stop-color="#a34b20"/></linearGradient>
+ <linearGradient id="metal" x2=".6" y2="1"><stop stop-color="#f9f7ea"/><stop offset=".48" stop-color="#a8a89e"/><stop offset=".7" stop-color="#73776f"/><stop offset="1" stop-color="#d3cdbf"/></linearGradient>
+ <pattern id="grain" width="107" height="30" patternUnits="userSpaceOnUse"><path d="M-2 2q30 4 48 0t63 0M-2 8C27 5 25 16 70 9L109 8M-2 18C25 16 43 22 69 16S95 15 109 18M-2 24Q68 28 109 24M24 11q12 8 32 1M70 19l32-1" fill="none" stroke="#5c2714" stroke-width="1.3" opacity=".46"/></pattern>
+ <g id="disc" stroke="#252720" stroke-width="2">
+ <circle r="45" fill="#454942"/><circle cx="8" r="45" fill="url(#metal)"/>
+ <g transform="translate(8)"><circle r="39" fill="none" stroke-width="7" stroke-dasharray="1.6 3.5"/><circle r="32" fill="#d4d3c8"/><circle r="26" fill="url(#metal)"/><circle r="10" fill="#494c47"/><circle r="5" fill="#f5edd7"/></g></g>
+ <filter id="blur" x="-50%" y="-100%" width="200%" height="300%"><feGaussianBlur stdDeviation="10"/></filter>
+</defs>
+<ellipse cx="260" cy="302" rx="148" ry="21" fill="#43331d" opacity=".18" filter="url(#blur)"/>
+<g fill="none" stroke="#272923" stroke-linejoin="round">
+ <path d="M323 56C323 8 401 52 429 23S480 10 527 12" stroke-width="10"/>
+ <path d="M323 54C323 6 401 50 429 21S480 8 527 10" stroke="#65675c" stroke-width="2"/>
+ <path d="M112 127v104m304-104v104M275 182v104M251 76v103" stroke-dasharray="4 5" opacity=".55"/>
+ <path d="M112 226l139-54 165 54v10l-141 57-163-58Z" fill="#666b63" stroke-width="2.6"/>
+ <path d="M112 226l139-54 165 54-141 57Z" fill="url(#metal)" stroke-width="2"/>
+ <path d="M136 226l115-45 141 45-117 47Z" stroke="#6b6961"/>
+ <g fill="#282b26"><ellipse cx="127" cy="226" rx="4" ry="2"/><ellipse cx="275" cy="277" rx="4" ry="2"/><ellipse cx="401" cy="226" rx="4" ry="2"/></g>
+ <path d="M112 78l139-54 165 54v53l-141 57-163-58Z" fill="#753919" stroke-width="3"/>
+ <path d="M112 78l163 56v54l-163-58Z" fill="url(#front)"/>
+ <path d="M112 78l163 56 141-56-165-54Z" fill="url(#top)"/>
+ <g fill="url(#grain)" stroke="none"><path transform="matrix(1 .344 0 1 112 78)" d="M0 0h163v53H0Z"/><path transform="matrix(1 -.397 0 1 275 134)" d="M0 0h141v54H0Z"/><path transform="matrix(1 .344 1 -.389 112 78)" d="M0 0h163v140H0Z"/></g>
+ <path d="M114 80l161 56 139-55M275 136v49" stroke="#ffd08a" stroke-width="2"/>
+ <path d="M113 123l162 57 140-56" stroke-width="2"/>
+ <ellipse cx="245" cy="65" rx="25" ry="11" fill="#48281e"/>
+ <path d="M226 53v12c0 12 38 12 38 0V53" fill="#ab2315" stroke-width="2"/>
+ <ellipse cx="245" cy="53" rx="19" ry="9" fill="#ff4c22" stroke-width="2"/><path d="M232 52q8-6 20-4" stroke="#ffb792" stroke-width="2"/>
+ <g fill="#383a33" stroke-width="2"><path d="M172 226l29-12 31 10v48l-31 13-29-11Z"/><path d="M302 222l28-10 27 10v53l-28 9-27-9Z"/></g>
+ <g id="wheelX" transform="matrix(.86 .30 0 1 196 269)"><use href="#disc"/><g transform="translate(8)"><path id="markX" d="M-4-42H4V-12H-4Z" fill="#f0501e"/></g></g>
+ <g id="wheelY" transform="matrix(-.86 .34 0 1 334 269)"><use href="#disc"/><g transform="translate(8)"><path id="markY" d="M-4-42H4V-12H-4Z" fill="#3385dc"/></g></g>
+ <path d="M151 266H60v19m320-19h80v19M218 53H94L65 64" stroke-width="1.5"/>
+</g>
+<g font-family="monospace" font-size="14" font-weight="bold"><text x="12" y="81">BUTTON</text><text x="46" y="309" fill="#b63310">X ↔</text><text x="446" y="309" fill="#185ca7">Y ↕</text></g>
+</svg>
+<div class="wheels">
+<button id="x" aria-pressed="true"><span>X wheel</span><strong id="dx">0</strong><i></i></button>
+<button id="y" aria-pressed="true"><span>Y wheel</span><strong id="dy">0</strong><i></i></button>
+</div>
+</section>
+<section class="terminal">
+<div class="bar"><h2><b>02</b> Cursor test</h2><label>Guide <select id="guide"><option>House</option><option>Star</option><option>Spiral</option><option>Freehand</option></select></label></div>
+<svg id="screen" viewBox="0 0 500 320" tabindex="0" role="application" aria-label="Drawing area. Drag anywhere or use arrow keys to move the crosshair. Shift makes larger steps.">
+<defs><pattern id="grid" width="20" height="20" patternUnits="userSpaceOnUse"><path d="M20 0H0V20" fill="none" stroke="#30534a" stroke-width="1"/></pattern></defs>
+<rect width="500" height="320" fill="url(#grid)"/>
+<path id="target"/><path id="ink"/><circle id="hand" r="6"/>
+<g id="cursor"><circle r="10"/><path d="M-17 0H17M0-17V17"/></g>
+</svg>
+<div class="actions"><button id="play">▶ &nbsp;Trace guide</button><button id="reset">↺ &nbsp;Clear</button><output id="status" aria-live="polite">Both wheels on</output></div>
+</section>
+</div>
+<footer><p>Drag on the grid or use the arrow keys. The white ring shows hand motion when the crosshair falls behind. Readings count grid squares from the start.</p><details><summary>About the mouse</summary><p>Bill English built the wooden prototype from Doug Engelbart’s idea at SRI in 1964. By the public demo on December 9, 1968, the mouse had three buttons. This drawing opens up the earlier one-button design. The coloured marks and switches are teaching aids.</p></details></footer>
+</main>
+</body></html>
