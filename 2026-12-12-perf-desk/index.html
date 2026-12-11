@@ -1,0 +1,122 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#173e39">
+  <title>Perf Desk · A stamp collector’s workbench</title>
+  <link rel="stylesheet" href="style.css">
+  <script defer src="app.js"></script>
+</head>
+<body>
+<main>
+  <header class="masthead">
+    <div>
+      <p class="eyebrow">A stamp collector’s workbench</p>
+      <h1>Perf <em>Desk</em></h1>
+      <p class="intro">Three copies of the same stamp. Match their perforations to identify each printing.</p>
+    </div>
+    <svg class="postmark" viewBox="0 0 210 100" role="img" aria-label="St. John’s postmark, December 12, 2026">
+      <defs><path id="post-arc" d="M19 52a36 36 0 0 1 72 0"/></defs>
+      <g fill="none" stroke="currentColor" stroke-width="1.4">
+        <circle cx="55" cy="50" r="45"/><circle cx="55" cy="50" r="41" stroke-dasharray="185 3 50 1"/>
+        <path d="M18 40h74m-74 20h74"/>
+        <path id="wave" d="M93 34c19-13 32 13 52 0s33 13 54 0"/>
+        <use href="#wave" y="8"/><use href="#wave" y="16"/><use href="#wave" y="24"/><use href="#wave" y="32"/>
+      </g>
+      <g fill="currentColor" text-anchor="middle" font-family="ui-monospace,monospace">
+        <text font-size="10" letter-spacing="2.1"><textPath href="#post-arc" startOffset="50%">ST. JOHN’S</textPath></text>
+        <text x="55" y="55" font-size="14" font-weight="bold">12 DEC</text><text x="55" y="77" font-size="12">2026</text>
+      </g>
+    </svg>
+  </header>
+
+  <div class="workbench">
+    <figure class="specimen">
+      <div class="mat">
+        <div class="mat-label"><span>Inspection mat</span><span id="mat-copy">Copy A</span></div>
+        <svg id="specimen-view" viewBox="0 0 640 345" role="img" aria-labelledby="specimen-desc">
+          <title id="specimen-desc">Signal Hill stamp with the top edge selected</title>
+          <defs>
+            <mask id="paper" maskUnits="userSpaceOnUse" x="-1" y="-1" width="382" height="272">
+              <rect width="380" height="270" fill="white"/><g id="punches" fill="black"></g>
+            </mask>
+            <pattern id="plate-hatching" width="4" height="4" patternUnits="userSpaceOnUse">
+              <path d="m-1 3 4-4m-2 6 4-4" stroke="#f2e8ca" stroke-width=".75"/>
+            </pattern>
+          </defs>
+          <g transform="translate(320 176) rotate(-6) translate(-190 -135)">
+            <g class="stamp-shadow">
+              <g mask="url(#paper)">
+                <rect width="380" height="270" fill="#fbf1d5"/>
+                <rect x="14" y="14" width="352" height="242" fill="#27524a"/>
+                <rect x="17" y="17" width="346" height="236" fill="url(#plate-hatching)"/>
+                <rect x="22" y="22" width="336" height="226" fill="#f4e9cc" stroke="#27524a"/>
+                <g fill="#254f48" text-anchor="middle">
+                  <text x="190" y="42" font-family="Georgia,serif" font-weight="bold" font-size="17" letter-spacing="4">NEWFOUNDLAND</text>
+                  <path d="m35 36 4-3 4 3-4 3zm302 0 4-3 4 3-4 3z"/>
+                </g>
+                <svg x="28" y="50" width="324" height="147" viewBox="0 0 324 147">
+                  <image href="assets/signal-hill.webp" width="324" height="147" preserveAspectRatio="xMidYMin slice"/>
+                </svg>
+                <g fill="none" stroke="#27524a"><path d="M28 48h324v151H28zM28 202h324v40H28z"/><path d="M300 202v40"/></g>
+                <g fill="#244e48" font-family="Georgia,serif" text-anchor="middle">
+                  <text x="164" y="225" font-size="25" letter-spacing="2.7">SIGNAL HILL</text>
+                  <text x="164" y="237" font-size="7.8" letter-spacing="1.6">TRANSATLANTIC WIRELESS · 1901–2026</text>
+                  <text x="326" y="232" font-size="32">3<tspan font-size="18" dy="-8">¢</tspan></text>
+                </g>
+              </g>
+            </g>
+            <g id="edge-marker" fill="none" stroke="#f4cf79" stroke-width="1.6">
+              <path d="M10 -17v8m0-4h200m0-4v8"/>
+            </g>
+          </g>
+        </svg>
+        <div class="mat-foot"><span>38 × 27 mm</span><span><i></i>Measured edge</span></div>
+      </div>
+      <figcaption><span>Signal Hill</span><small>3¢ commemorative <b>·</b> 1901–2026</small></figcaption>
+    </figure>
+
+    <section class="instrument" aria-labelledby="instrument-title">
+      <div class="section-head"><h2 id="instrument-title">Perforation gauge</h2><button class="text-button" id="guide-open">Guide <span aria-hidden="true">↗</span></button></div>
+      <div class="edge-switch" role="group" aria-label="Stamp edge">
+        <button data-edge="top" aria-pressed="true"><span class="edge-icon top" aria-hidden="true"></span>Top edge</button>
+        <button data-edge="right" aria-pressed="false"><span class="edge-icon right" aria-hidden="true"></span>Right edge</button>
+      </div>
+      <div class="loupe">
+        <svg id="detail" viewBox="0 0 392 86" role="img" aria-label="Gauge dots over a magnified 20 millimetre section of the stamp edge">
+          <rect width="392" height="86" fill="#d2cbbc"/>
+          <path id="loupe-paper" fill="#f9edcd" stroke="#8f805d" stroke-width="1"/>
+          <g id="dots" fill="#a84125"></g>
+          <path d="M26 56v9m0-4h139m62 0h139m0-5v9" stroke="#706952" fill="none"/>
+          <text x="196" y="65" text-anchor="middle" fill="#554e3d" font-family="ui-monospace,monospace" font-size="11" letter-spacing="1.5">20 mm</text>
+        </svg>
+      </div>
+      <p class="fit" id="fit" aria-live="polite"></p>
+      <div class="setting">
+        <label for="gauge">Gauge setting</label>
+        <div class="stepper"><button id="less" aria-label="Decrease gauge">−</button><output id="reading" for="gauge">11½</output><button id="more" aria-label="Increase gauge">+</button></div>
+      </div>
+      <input id="gauge" type="range" min="10" max="15" step="0.5" value="11.5" aria-describedby="fit">
+      <div class="scale" aria-hidden="true"><span>10</span><span>11</span><span>12</span><span>13</span><span>14</span><span>15</span></div>
+      <button class="record" id="record"><span id="action-label">Record top edge</span><span aria-hidden="true">→</span></button>
+      <p id="feedback" class="feedback" role="status"></p>
+    </section>
+  </div>
+
+  <section class="tray" aria-labelledby="tray-title">
+    <div class="section-head"><h2 id="tray-title">Specimen tray</h2><span class="count" id="count">0 of 3 filed</span></div>
+    <div id="copies" role="group" aria-label="Choose a copy"></div>
+  </section>
+  <dialog id="guide" aria-labelledby="guide-title">
+    <form method="dialog"><button class="close" aria-label="Close guide">×</button></form>
+    <p class="eyebrow">Collector’s guide</p><h2 id="guide-title">Reading an edge</h2>
+    <p>Slide the gauge until each red dot sits in a notch. The first dot stays put. Watch the far end of the strip as the spacing changes.</p>
+    <p>A gauge of 12 means twelve hole spacings in 20 mm. Record the top and right edges. Catalogues put the top reading first, as in <strong>11 × 12½</strong>.</p>
+    <h3>The Signal Hill issue</h3>
+    <p>On 12 December 1901, Marconi reported hearing three Morse dots in Newfoundland, sent across the Atlantic from Cornwall. These three fictional printings share one anniversary engraving.</p>
+    <p class="sources"><a target="_blank" rel="noopener" href="https://parks.canada.ca/lhn-nhs/nl/signalhill/culture/histoire-history/comm">Parks Canada ↗</a> · <a target="_blank" rel="noopener" href="https://eirephilatelicassoc.org/abcs-of-philately/perforations-138/">Éire Philatelic Association ↗</a></p>
+  </dialog>
+</main>
+</body>
+</html>
