@@ -1,0 +1,19 @@
+{
+  "output": "/Users/hm/prj/daily-slop/2026-12-13-lucia-bakes/video/lucia-bakes-zh-fish.mp4",
+  "provider": "Fish Audio REST API",
+  "model": "s2.1-pro-free",
+  "voice_id": "95d2e56952b446189d6160a821a08707",
+  "segment_durations": [
+    4.101224,
+    7.57551,
+    5.407347,
+    3.552653,
+    4.022857,
+    5.12,
+    3.813878,
+    5.276735
+  ],
+  "video_duration": 43.130204,
+  "fps": 15,
+  "resolution": "1920x1080"
+}

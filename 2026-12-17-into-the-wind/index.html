@@ -1,0 +1,117 @@
+<!doctype html>
+<html lang="en">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Into the Wind · Twelve seconds at Kitty Hawk</title>
+<link rel="stylesheet" href="style.css">
+<main>
+  <header>
+    <div>
+      <p class="kicker">Kitty Hawk &nbsp; / &nbsp; 17 December 1903</p>
+      <h1>Into <i>the Wind</i></h1>
+    </div>
+    <div class="meters">
+      <div id="groundMeter"><span>Over sand</span><strong id="ground"></strong> ft</div>
+      <div id="airMeter"><span>Through air</span><strong id="air"></strong> ft</div>
+    </div>
+  </header>
+  <figure>
+    <svg viewBox="0 0 1200 395" id="scene" role="img" aria-label="Side view of the Wright Flyer. Distances are relative to the selected frame.">
+      <defs>
+        <linearGradient id="sky" x2="0" y2="1">
+          <stop stop-color="#73b4ba"/><stop offset=".61" stop-color="#ffebc4"/>
+        </linearGradient>
+        <pattern id="grass" width="410" height="52" patternUnits="userSpaceOnUse">
+          <path fill="#b87847" d="M0 30q76-21 162 0t248 0v22H0Z"/>
+          <path fill="#664b30" d="M74 40l-35-25 26 11-44-26 50 24-9-19 24 32m251-9-44-20 33 10-8-11 32 21"/>
+          <path fill="#e0a667" d="M0 39Q103 28 173 46L410 39V52H0Z"/>
+        </pattern>
+        <pattern id="dune" width="1270" height="320" patternUnits="userSpaceOnUse">
+          <path fill="#bd8056" d="M0 254Q144 206 265 235T541 219Q700 163 842 222T1099 236L1270 254V320H0Z"/>
+          <path fill="#f7ce90" d="M0 249Q167 218 343 258T632 243Q875 178 1013 221T1270 249V320H0Z"/>
+          <path fill="#df9d5f" d="M140 278L529 262 799 235 691 257 1270 276V320H0Z"/>
+          <path fill="#ffdf9f" d="M0 281Q208 254 442 272T829 264T1270 281V320H0Z"/>
+        </pattern>
+        <g id="house">
+          <path d="M0 6l38-33 49 2 29 31v39H0Z" fill="#995339"/>
+          <path d="M0 5h66v40H0Z" fill="#bd7246"/>
+          <path d="M11 10h38v35H11Z" fill="#4d4240"/>
+          <path d="M-9 6L34-33H88L125 6H61L34-21L7 6Z" fill="#394a48"/>
+          <path d="M69 15h18v14H69ZM94 15h12v14H94Z" fill="#614838"/>
+        </g>
+        <g id="gull"><path d="M0 0q12-4 21 6 5-12 18-10" fill="none" stroke="#456565" stroke-width="2.4"/></g>
+      </defs>
+      <rect width="1200" height="395" fill="url(#sky)"/>
+      <circle cx="917" cy="119" r="86" fill="#ffdf84"/>
+      <path d="M0 62H387Q324 48 275 52Q254 32 195 39Q160 1 96 28Q63 18 0 46ZM592 108H1190Q1142 98 1112 99Q1091 83 1010 88Q960 65 905 84Q855 77 815 98Z" fill="#fff7d5" opacity=".81"/>
+      <path d="M0 191H1200V279H0Z" fill="#639e9f"/>
+      <path d="M0 193H1200M174 200H401M610 199H853M22 211H301M760 207H1149" stroke="#e2e5bd" stroke-width="3"/>
+      <use href="#gull" x="696" y="64"/><use href="#gull" x="644" y="85"/>
+      <use href="#gull" x="726" y="89"/>
+      <g id="breeze" stroke="#fffce9" stroke-width="2" stroke-linecap="round"></g>
+      <g id="sand">
+        <rect x="-1000" width="2300" height="320" fill="url(#dune)"/>
+        <g transform="translate(773 204) scale(.78)">
+          <use href="#house"/><use href="#house" x="150" y="4"/>
+          <path d="M134 45V-70" stroke="#714b2c" stroke-width="4"/>
+          <path id="sock" d="M132-68L67-60 67-51 132-48Z" fill="#c84a28"/>
+          <path d="M-60 45Q170 29 360 57H-60Z" fill="#efbd79"/>
+        </g>
+        <rect x="-1050" width="2300" y="277" height="50" fill="url(#grass)"/>
+        <g id="flags"></g>
+      </g>
+      <ellipse id="shadow" rx="123" ry="7" cy="278" fill="#67422d" opacity=".28"/>
+      <g id="plane">
+        <g stroke="#303a37" stroke-linejoin="round">
+          <path d="M-58-5L-151-35 -145-1 -58-55M-143-33L-57-53M-129-7L-37-4M47-8L146-14 49-54M143-14L44-4" fill="none" stroke-width="2.8"/>
+          <path d="M-156-43H-128L-126-10H-154Z" fill="#f7e3b5" stroke-width="3"/>
+          <path d="M-147-42V-11" stroke="#bb8958" stroke-width="3"/>
+          <path d="M-89-15L-44-28 68-20 91-10 50-1 -51-2Z" fill="#c69560" stroke-width="3"/>
+          <path d="M-89-15L54-13 91-10 49-4 -51-4Z" fill="#ffecb9" stroke-width="1.5"/>
+          <path id="wires" fill="none" stroke-width="1.4"/>
+          <path id="struts" stroke-width="3.5"/>
+          <path d="M-30-15V-30H-1L4-15Z" fill="#58625a" stroke-width="2"/>
+          <path d="M-21-17V-30M-12-17V-30M-3-17V-30" stroke-width="3.5"/>
+          <path d="M-44-39L-15-23M-37-22L-21-43" stroke-width="4"/>
+          <path d="M-95-77L-46-92 73-84 95-75 48-66 -46-67Z" fill="#ffedbe" stroke-width="3"/>
+          <path d="M-94-77L95-75 48-66 -46-67Z" fill="#c99156"/>
+          <path d="M-63-77L-28-90M-27-76L5-88M7-76L36-86M45-75L68-84" stroke="#a77549" stroke-width="2"/>
+          <path d="M115-24L146-29 164-23 142-18Z" fill="#ffebbb" stroke-width="2.5"/>
+          <path d="M117-9L146-14 164-8 142-4Z" fill="#ffebbb" stroke-width="2.5"/>
+          <path d="M126-22V-10M151-20V-8M-32-6V7M47-5V6M-52 7H50Q65 7 72-1" fill="none" stroke-width="3.5"/>
+        </g>
+      </g>
+      <rect y="321" width="1200" height="74" fill="#173e42"/>
+      <g id="scale" fill="#f7edcf" font-family="monospace" font-size="16" text-anchor="middle"></g>
+      <g stroke="#ff7548" stroke-width="4"><path d="M260 321v36"/><path id="measure" stroke-width="8"/><path id="tip"/></g>
+    </svg>
+    <figcaption>
+      <button id="play">Play</button>
+      <input type="range" id="time" min="0" max="12" value="6" step=".1" aria-label="Elapsed seconds">
+      <output for="time" id="clock"></output>
+      <button id="end">Jump to landing ↦</button>
+    </figcaption>
+  </figure>
+  <div class="controls">
+    <section>
+      <div class="line"><label for="wind">Headwind</label><output id="speed" for="wind"></output></div>
+      <input type="range" min="0" max="50" step="1" value="35" id="wind">
+      <div class="switch">
+        <button data-speed="0">Calm</button><button data-speed="35">First flight</button><button data-speed="45">Hover</button>
+      </div>
+    </section>
+    <section>
+      <h2>Measure from</h2>
+      <div class="switch">
+        <button id="sandView">The sand</button><button id="airView">The air</button>
+      </div>
+      <p id="why"></p>
+    </section>
+    <section class="story">
+      <h2>Twelve seconds aloft</h2>
+      <p>The Wright Flyer travelled 120 feet over the dunes. How far did it fly through the air? Hold airspeed at 45 feet per second and try the same flight in different winds.</p>
+    </section>
+  </div>
+</main>
+<script src="app.js"></script>
+</html>

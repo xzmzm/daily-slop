@@ -1,0 +1,20 @@
+{
+  "output": "/Users/hm/prj/daily-slop/2026-12-17-into-the-wind/video/into-the-wind-zh-fish.mp4",
+  "provider": "Fish Audio REST API",
+  "model": "s2.1-pro-free",
+  "voice_id": "95d2e56952b446189d6160a821a08707",
+  "segment_durations": [
+    4.231837,
+    6.243265,
+    4.231837,
+    3.970612,
+    6.739592,
+    3.970612,
+    5.22449,
+    4.702041,
+    6.739592
+  ],
+  "video_duration": 50.693878,
+  "fps": 15,
+  "resolution": "1920x1080"
+}

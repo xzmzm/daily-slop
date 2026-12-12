@@ -1,0 +1,78 @@
+<!doctype html>
+<html lang="en">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Closing Orbit · Rendezvous trainer</title>
+<link rel="stylesheet" href="style.css">
+<main>
+  <header>
+    <div class="mark">
+      <svg viewBox="0 0 54 40" fill="none" width="52" aria-hidden="true">
+        <circle cx="26" cy="20" r="16" fill="currentColor"/>
+        <ellipse cx="26" cy="20" rx="27" ry="7" transform="rotate(-28 26 20)" stroke="#081023" stroke-width="5"/>
+        <ellipse cx="26" cy="20" rx="27" ry="7" transform="rotate(-28 26 20)" stroke="currentColor" stroke-width="1.7"/>
+      </svg>
+      Rendezvous trainer
+    </div>
+    <div>Gemini VI–A &amp; VII <span>/</span> 15 DEC 1965</div>
+  </header>
+  <div class="station">
+    <figure>
+      <div class="map">
+        <div id="stars"></div>
+        <canvas width="480" height="480" aria-label="Illustrated Earth"></canvas>
+        <svg viewBox="-340 -340 680 680" aria-label="Orbit plan with the start and finish at the top">
+          <g fill="none" stroke="#4c6686">
+            <circle r="297" opacity=".4"/>
+            <path d="M0-310V310M-310 0H310" opacity=".6" stroke-dasharray="3 5"/>
+            <g id="ticks"></g>
+          </g>
+          <g fill="#849fba" text-anchor="middle" font-size="14">
+            <text x="0" y="-318">RETURN</text><text x="0" y="326">180°</text>
+            <text x="320" y="5">90°</text><text x="-319" y="5">270°</text>
+          </g>
+          <circle r="218" fill="none" stroke="#ffae55" stroke-width="2.4" stroke-dasharray="6 6"/>
+          <ellipse id="track" fill="none" stroke="currentColor" stroke-width="2"/>
+          <path id="flown" fill="none" stroke="currentColor" stroke-width="5"/>
+          <g id="target" fill="#ffae55"><circle r="16" opacity=".17"/><circle r="8"/></g>
+          <g id="chaser" fill="currentColor"><circle r="21" opacity=".14"/><path d="M15 0L-10 10L-6 0L-10-10Z" stroke="#062c3d" stroke-width="2"/></g>
+        </svg>
+      </div>
+      <figcaption><span>▲ &nbsp;Chaser</span><span>● &nbsp;Target · 600 km</span></figcaption>
+      <small>Orbit heights exaggerated · clockwise view</small>
+    </figure>
+    <section>
+      <h1>Closing Orbit</h1>
+      <nav aria-label="Practice flights">
+        <button>Flight 01</button><button>Flight 02</button><button>Flight 03</button>
+      </nav>
+      <p id="task"></p>
+      <div class="setting">
+        <label for="height">Opposite altitude</label>
+        <output id="level"></output>
+      </div>
+      <div class="controls">
+        <button id="down" aria-label="Lower by 50 kilometres">−</button>
+        <input type="range" min="200" max="1000" step="50" value="600" id="height">
+        <button id="up" aria-label="Raise by 50 kilometres">+</button>
+      </div>
+      <div class="presets">
+        <button data-alt="300">Lower</button>
+        <button data-alt="600">Circular</button>
+        <button data-alt="900">Higher</button>
+      </div>
+      <div class="readouts">
+        <div>Flight time<strong id="time"></strong></div>
+        <div>Return gap<strong id="miss"></strong></div>
+      </div>
+      <p id="status" role="status"></p>
+      <div class="run">
+        <button id="fly"></button>
+        <button id="reset" aria-label="Reset flight" title="Reset flight">↺</button>
+      </div>
+    </section>
+  </div>
+</main>
+<script src="earth.js"></script>
+<script src="app.js"></script>
+</html>

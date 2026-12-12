@@ -1,0 +1,88 @@
+<!doctype html>
+<html lang="en">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Winter Watch · Feeder count</title>
+<link rel="stylesheet" href="style.css">
+<main>
+  <header>
+    <div>
+      <div class="label">Christmas bird count &nbsp; / &nbsp; 14 December</div>
+      <h1>Winter Watch</h1>
+    </div>
+    <p>Tap each bird you see at the feeder.<br> Keep the highest count of each species across three visits.</p>
+  </header>
+  <div class="spread">
+    <section aria-label="Feeder observations">
+      <div class="scene">
+        <svg viewBox="0 0 760 510" aria-hidden="true">
+          <defs>
+            <linearGradient id="sky" x2="0" y2="1">
+              <stop stop-color="#8db5c5"/><stop offset=".6" stop-color="#e3edec"/><stop offset="1" stop-color="#faf7e6"/>
+            </linearGradient>
+            <g id="pine">
+              <path d="M0-255L-22-193L-9-199L-42-147L-21-155L-63-86L-37-95L-87-22Q-8-5 86-22L40-98L61-86L25-153L43-146L10-204L22-193Z"/>
+              <path d="M0-256L-15-203L2-217L16-205ZM-10-189L-32-158L-11-166L3-163L24-168L8-182L-2-175ZM-23-141L-51-96L-26-111L-9-110L16-120L47-103L26-137L-8-123ZM-45-78L-74-34L-39-49L-20-49L22-66L52-50L38-78L9-70L-17-64Z" fill="#eff8f5" opacity=".72"/>
+              <path d="M-5-25h10l4 30h-17Z"/>
+            </g>
+            <g id="berries">
+              <path d="M0 0q10-14 25-18M9-10l2-14M11-10l17 1" fill="none" stroke="#5b4134" stroke-width="2"/>
+              <g fill="#d94832" stroke="#a73521"><circle cx="26" cy="-19" r="6"/><circle cx="10" cy="-24" r="6"/><circle cx="28" cy="-7" r="5"/></g>
+              <path d="M7-26l3-1m13 6l3-1m-1 13h3" stroke="#ffb38a" stroke-width="2" stroke-linecap="round"/>
+            </g>
+          </defs>
+          <rect width="760" height="510" fill="url(#sky)"/>
+          <circle cx="582" cy="106" r="66" fill="#fff3d0"/>
+          <path d="M0 264Q94 169 193 210T423 199T760 180V510H0" fill="#bacfd1"/>
+          <g id="forest"></g>
+          <path d="M0 403Q325 330 760 390V510H0" fill="#e7f2ee"/>
+          <path d="M0 431Q320 490 760 379V510H0" fill="#cbdfe2"/>
+          <path d="M0 450Q255 409 760 501V510H0" fill="#f9fcf7"/>
+          <g id="flakes" fill="white"></g>
+          <g stroke="#503830" stroke-linecap="round" fill="none">
+            <path d="M-6 278Q80 227 190 230L275 221M89 240Q73 211 67 196M209 228L266 197M768 358Q691 321 613 320L540 307M673 326L630 264" stroke-width="7"/>
+            <path d="M-25 307Q54 235 190 230M790 370Q701 322 607 321" stroke-width="15"/>
+            <path d="M-4 275Q75 222 189 225M766 350Q701 319 613 314" stroke="#f5f8f1" stroke-width="11"/>
+            <path d="M-15 80Q98 148 255 87M123 115L171 70M81 113L126 101M753 432Q623 499 567 466" stroke-width="6"/>
+          </g>
+          <use href="#berries" x="62" y="204"/><use href="#berries" x="253" y="208"/>
+          <use href="#berries" x="161" y="79"/><use href="#berries" x="625" y="276"/>
+          <use href="#berries" x="611" y="475"/><use href="#berries" x="110" y="108"/>
+          <g id="feeder">
+            <path d="M366 330h40v180h-40" fill="#79442e"/>
+            <path d="M366 330h27v180h-27" fill="#b66e3e"/>
+            <path d="M378 385q-9 23-2 42m7 58l2-42" stroke="#995536" stroke-width="3" fill="none"/>
+            <path d="M290 212h192v42H290Z" fill="#693b28"/>
+            <path d="M305 223h15v120h-15zm147 0h15v120h-15z" fill="#83422e"/>
+            <path d="M305 243h9v96h-9zm147 0h9v96h-9z" fill="#c07c42"/>
+            <path d="M244 217l141-90 143 90-12 21H255Z" fill="#853123"/>
+            <path d="M244 217l141-90 143 90Z" fill="#ce4f30"/>
+            <path d="M305 214l80-64 80 64Z" fill="#a63726"/>
+            <circle cx="385" cy="191" r="12" fill="#5a3027"/>
+            <path d="M234 213q4-14 28-20l103-65q20-17 40 0l105 65q29 9 26 22-10 8-32-5l-119-69-121 73q-32 15-30-1" fill="#fffdf1"/>
+            <path d="M276 343q111-30 215 0" fill="#a88047"/>
+            <g id="seed"></g>
+            <path d="M240 337h294l-18 28H258Z" fill="#82432d"/>
+            <path d="M240 337h294l-7 13H247Z" fill="#ce8645"/>
+            <path d="M239 336q15-9 39-4t60 4q4 11-22 9l-58-1q-23 3-19-8M456 336q36-13 77-2l-1 8-71 1Z" fill="#fffdf5"/>
+          </g>
+        </svg>
+        <div id="birds"></div>
+      </div>
+      <nav aria-label="Observation time">
+        <button data-visit="0">8:00 am</button>
+        <button data-visit="1">10:30 am</button>
+        <button data-visit="2">2:00 pm</button>
+      </nav>
+    </section>
+    <aside>
+      <div class="label">Feeder log <span id="visit"></span></div>
+      <div class="row headings"><span>Species</span><span>Now</span><span>Peak</span></div>
+      <div id="list"></div>
+      <p id="message" role="status"></p>
+      <button id="next"></button>
+    </aside>
+  </div>
+</main>
+<script src="app.js"></script>
+</html>

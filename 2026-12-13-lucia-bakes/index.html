@@ -1,0 +1,47 @@
+<!doctype html>
+<html lang="en">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Lucia Bakes · Saffron bun bakery</title>
+<link rel="stylesheet" href="style.css">
+<main>
+  <section class="cloth" aria-label="Shaping plate">
+    <div class="plate">
+      <svg viewBox="0 0 500 500" aria-hidden="true">
+        <defs>
+          <g id="sprig" fill="#a93b29">
+            <path d="M-38 37Q-23 33 -6 30M38 37Q23 33 6 30" fill="none" stroke="currentColor" stroke-width="1.4"/>
+            <path id="leaf" d="M-30 35q4-9 14-12-3 9-14 12m8-2q8 0 13 6-8 1-13-6"/>
+            <use href="#leaf" transform="scale(-1 1)"/>
+            <path d="M0 36C-20 19 0 17 0 25C0 17 20 19 0 36Z"/>
+            <circle cx="-44" cy="38" r="2.7"/><circle cx="44" cy="38" r="2.7"/>
+          </g>
+        </defs>
+        <g id="rim"></g>
+      </svg>
+      <canvas id="bun" width="800" height="800" aria-label="Drag to shape one strand of dough, or use the shape buttons"></canvas>
+    </div>
+    <p class="stitch" id="state" aria-live="polite">Fresh dough</p>
+  </section>
+  <section class="recipe">
+    <header>
+      <svg viewBox="0 0 48 48" width="44" fill="currentColor" aria-hidden="true">
+        <path d="M20 18h8v23h-8zM9 24h7v17H9zm23 0h7v17h-7zM24 1q-10 15 0 15 10 0 0-15M12 9Q4 22 12 22T12 9m24 0q-8 13 0 13t0-13M3 40h42l-7 6H10z"/>
+      </svg>
+      <span>Luciadagen<br>13 December</span>
+    </header>
+    <h1>Lucia <i>Bakes</i></h1>
+    <p class="intro">Draw a single strand on the plate or pick a shape. We’ll tuck a raisin into each end.</p>
+    <div class="shapes" aria-label="Dough shapes"></div>
+    <label for="width">Dough thickness <output id="size"></output></label>
+    <input type="range" min="16" max="38" value="27" id="width">
+    <button class="bake" id="bake">Bake &amp; add to tray</button>
+    <div class="line"><h2>Your tray <span id="count"></span></h2><button id="undo" disabled>Undo last</button></div>
+    <div class="line">
+      <div id="tray"></div>
+      <button id="save" disabled>Save PNG <span aria-hidden="true">↓</span></button>
+    </div>
+  </section>
+</main>
+<script src="app.js"></script>
+</html>

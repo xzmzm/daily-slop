@@ -1,0 +1,20 @@
+{
+  "output": "/Users/hm/prj/daily-slop/2026-12-14-winter-watch/video/winter-watch-zh-fish.mp4",
+  "provider": "Fish Audio REST API",
+  "model": "s2.1-pro-free",
+  "voice_id": "95d2e56952b446189d6160a821a08707",
+  "segment_durations": [
+    4.388571,
+    7.026939,
+    3.604898,
+    3.265306,
+    5.12,
+    6.530612,
+    5.041633,
+    3.787755,
+    6.661224
+  ],
+  "video_duration": 50.066939,
+  "fps": 15,
+  "resolution": "1920x1080"
+}

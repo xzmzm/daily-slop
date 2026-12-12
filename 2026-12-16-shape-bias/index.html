@@ -1,0 +1,34 @@
+<!doctype html>
+<html lang="en">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Shape Bias · A Bauhaus colour exercise</title>
+<link rel="stylesheet" href="style.css">
+<main>
+  <section class="studio">
+    <header>
+      <svg width="68" viewBox="0 0 75 23" aria-hidden="true"><path d="M0 22L12 1L24 22Z"/><path d="M28 1H49V22H28Z"/><circle cx="64" cy="11.5" r="11"/></svg>
+      <span>Colour studies<br>Weimar &nbsp; 1923</span>
+    </header>
+    <h1>Shape Bias</h1>
+    <p>What colour is a triangle? Choose one ink for each shape. Picking an ink swaps it with its current owner.</p>
+    <div id="palette"></div>
+    <button id="compare" aria-pressed="false">See Kandinsky’s choices</button>
+    <p class="note" id="note" role="status"></p>
+  </section>
+  <section class="wall" aria-label="Poster preview">
+    <div class="print">
+      <div id="sheet"></div>
+      <div class="toolbar">
+        <div class="turn">
+          <button id="prev" aria-label="Previous layout">←</button>
+          <output id="edition"></output>
+          <button id="next" aria-label="Next layout">→</button>
+        </div>
+        <button id="save">Save SVG <span aria-hidden="true">↓</span></button>
+      </div>
+    </div>
+  </section>
+</main>
+<script src="app.js"></script>
+</html>
