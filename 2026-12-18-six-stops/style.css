@@ -1,0 +1,52 @@
+*{box-sizing:border-box}
+:root{--ink:#1f2a44;--paper:#f6efe1;--accent:#c2421f;--gold:#b5862c;--line:#d6c9ad;
+  --ar:"DecoType Naskh","Geeza Pro","Noto Naskh Arabic","Amiri",serif}
+body{margin:0;background:var(--paper);color:var(--ink);font:16px/1.45 system-ui,sans-serif}
+main{width:min(92%,1240px);margin:auto;padding:20px 0 40px}
+header{display:flex;justify-content:space-between;align-items:end;gap:20px;border-top:4px double var(--ink);padding-top:16px;flex-wrap:wrap}
+h1{font:normal clamp(56px,7vw,96px)/1 Georgia,serif;margin:6px 0 0;letter-spacing:-.02em}
+h1 i{color:var(--accent)}
+p,h2,ol{margin:0}
+.kicker,.meters span,.presets>span{font-weight:750;letter-spacing:.15em;font-size:12px;text-transform:uppercase}
+.meters{display:flex;gap:40px}
+.meters span{display:block}
+.meters strong{font:normal 58px/1.1 Georgia,serif}
+.meters .hot{color:var(--accent)}
+.stage{margin:18px 0 10px;background:#fffaf0;border:1px solid var(--line);border-radius:6px;padding:20px 24px 16px;text-align:center}
+.word{font:150px/1.5 var(--ar);min-height:230px;display:flex;justify-content:center;align-items:center;gap:.22em;flex-wrap:wrap}
+.piece{position:relative;padding:0 .04em}
+.piece::after{content:attr(data-n);position:absolute;left:50%;bottom:-.1em;transform:translateX(-50%);font:700 13px/1 system-ui;color:var(--paper);background:var(--c);border-radius:9px;padding:3px 7px}
+.piece{color:var(--c)}.piece:nth-child(4n+1){--c:#1f2a44}.piece:nth-child(4n+2){--c:#c2421f}.piece:nth-child(4n+3){--c:#2c7a6b}.piece:nth-child(4n+4){--c:#8a5a1c}
+.empty{font:italic 24px Georgia,serif;color:#8b8370}
+.caption{font:22px/1.4 Georgia,serif;min-height:31px;margin-top:22px}
+.presets{display:flex;gap:10px;align-items:center;flex-wrap:wrap;margin:12px 0}
+button{font:600 15px system-ui;color:inherit;cursor:pointer;border:1px solid var(--line);background:#fffaf0;border-radius:999px;padding:7px 14px}
+button:hover{border-color:var(--ink)}
+button:focus-visible,input:focus-visible{outline:3px dashed var(--accent);outline-offset:2px}
+.tray{display:flex;gap:16px;align-items:start;flex-wrap:wrap;margin-bottom:22px}
+.keys{display:grid;grid-template-columns:repeat(15,1fr);gap:6px;flex:1;min-width:280px}
+.keys button{font:34px/1.2 var(--ar);border-radius:6px;padding:4px 0 8px;position:relative;min-width:0}
+.marked .keys button.stop{background:#fde3d6;border-color:var(--accent)}
+.marked .keys button.stop::after{content:"";position:absolute;top:5px;left:5px;width:7px;height:7px;border-radius:50%;background:var(--accent)}
+.tools{display:flex;flex-direction:column;gap:8px}
+label{font-weight:600;font-size:15px;display:flex;gap:6px;align-items:center;cursor:pointer}
+input{accent-color:var(--accent)}
+h2{font:normal 30px Georgia,serif;margin-bottom:10px}
+h2 small{font:600 12px system-ui;letter-spacing:.15em;text-transform:uppercase;color:#8b8370;margin-left:8px}
+.cards{list-style:none;padding:0;display:flex;gap:8px;flex-wrap:wrap;min-height:150px}
+.cards li{width:118px;background:#fffaf0;border:1px solid var(--line);border-radius:6px;padding:8px;text-align:center;position:relative}
+.cards li.stop{border-color:var(--accent);border-width:2px}
+.cards .g{font:60px/1.4 "Geeza Pro","Noto Naskh Arabic",var(--ar);display:block}
+.cards .nm,.cards .fm{direction:ltr;unicode-bidi:isolate}
+.cards .nm{font:600 13px system-ui;display:block}
+.cards .fm{font:12px system-ui;letter-spacing:.08em;text-transform:uppercase;color:#6e6754}
+.cards .lift{position:absolute;left:-7px;top:12%;bottom:12%;border-left:3px dashed var(--accent)}
+footer{margin-top:24px;border-top:1px solid var(--line);padding-top:14px;max-width:780px;font-size:15px}
+footer p{line-height:1.9}
+footer b{font:24px/1 var(--ar)}
+@media (max-width:700px){
+  .word{font-size:96px;min-height:160px}
+  .keys{grid-template-columns:repeat(8,1fr)}
+  .meters{gap:20px}.meters strong{font-size:40px}
+  .cards li{width:calc(33% - 6px)}
+}

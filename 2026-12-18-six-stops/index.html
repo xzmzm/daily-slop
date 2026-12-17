@@ -1,0 +1,55 @@
+<!doctype html>
+<html lang="en">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Six Stops · Where Arabic letters let go</title>
+<link rel="stylesheet" href="style.css">
+<main>
+  <header>
+    <div>
+      <p class="kicker">World Arabic Language Day &nbsp;/&nbsp; 18 December</p>
+      <h1>Six <i>Stops</i></h1>
+    </div>
+    <div class="meters">
+      <div><span>Letters</span><strong id="letters">0</strong></div>
+      <div><span>Joins</span><strong id="joins">0</strong></div>
+      <div class="hot"><span>Pieces</span><strong id="pieces">0</strong></div>
+    </div>
+  </header>
+
+  <section class="stage" aria-live="polite">
+    <div id="word" class="word" dir="rtl" lang="ar"></div>
+    <p id="caption" class="caption"></p>
+  </section>
+
+  <nav class="presets" aria-label="Example words">
+    <span>Try</span>
+    <button data-word="سلام">salām · peace</button>
+    <button data-word="كتاب">kitāb · book</button>
+    <button data-word="مدرسة">madrasa · school</button>
+    <button data-word="وردة">warda · rose</button>
+    <button data-word="دار">dār · house</button>
+    <button data-word="زر">zirr · button</button>
+  </nav>
+
+  <section class="tray">
+    <div id="keys" class="keys" dir="rtl" lang="ar" aria-label="Arabic letters"></div>
+    <div class="tools">
+      <button id="back">⌫ Delete</button>
+      <button id="clear">Clear</button>
+      <label><input type="checkbox" id="mark" checked> Mark the six</label>
+    </div>
+  </section>
+
+  <section>
+    <h2>Letter by letter <small>read right to left</small></h2>
+    <ol id="cards" class="cards" dir="rtl"></ol>
+  </section>
+
+  <footer>
+    <p>Most Arabic letters join on both sides. Six only reach back to the letter before them:
+      <b lang="ar">ا د ذ ر ز و</b>. After one of them the pen lifts and a new piece begins.
+      Tā’ marbūṭa <b lang="ar">ة</b> behaves the same way but only ends words, and hamza <b lang="ar">ء</b> never joins at all.</p>
+  </footer>
+</main>
+<script src="app.js"></script>
