@@ -1,0 +1,77 @@
+<!doctype html>
+<html lang="en">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Spare Neutron · EBR-I’s breeding budget</title>
+<link rel="stylesheet" href="style.css">
+<main>
+  <header>
+    <div>
+      <p class="kicker">EBR-I, Idaho &nbsp;/&nbsp; 20 December 1951, four bulbs lit</p>
+      <h1>Spare <i>Neutron</i></h1>
+    </div>
+    <div class="meters">
+      <div><span>Spare per fission</span><strong id="spare">1.30</strong></div>
+      <div class="hot"><span>Breeding ratio</span><strong id="br">1.00</strong></div>
+      <div><span>Fuel made / burned</span><strong id="tally">0 / 0</strong></div>
+    </div>
+  </header>
+
+  <section class="stage">
+    <div class="core-wrap">
+      <canvas id="core" width="620" height="620" aria-label="Reactor cross-section with neutrons flying out of the core"></canvas>
+      <ul class="legend">
+        <li><b class="k chain"></b>Next fission</li>
+        <li><b class="k bred"></b>Caught by U-238 → new fuel</li>
+        <li><b class="k lost"></b>Absorbed by coolant/steel</li>
+        <li><b class="k leak"></b>Leaked out</li>
+      </ul>
+    </div>
+
+    <div class="side">
+      <h2>Where 100 fissions’ neutrons go</h2>
+      <div class="budget" id="budget" aria-label="Neutron budget">
+        <div class="seg chain" id="segChain"></div><div class="seg bred" id="segBred"></div><div class="seg lost" id="segLost"></div><div class="seg leak" id="segLeak"></div>
+      </div>
+      <div class="scale"><span>0</span><span id="scaleEnd">230</span></div>
+      <table class="rows">
+        <tr><td><b class="k chain"></b>Keep the chain going</td><td id="nChain">100</td></tr>
+        <tr><td><b class="k bred"></b>Turn U-238 into Pu-239</td><td id="nBred">101</td></tr>
+        <tr><td><b class="k lost"></b>Absorbed by coolant/steel</td><td id="nLost">15</td></tr>
+        <tr><td><b class="k leak"></b>Leaked out of the blanket</td><td id="nLeak">14</td></tr>
+      </table>
+      <p id="verdict" class="verdict" aria-live="polite"></p>
+
+      <div class="controls">
+        <div class="row"><span class="lab">Neutrons</span>
+          <div class="seg-btns" role="group" aria-label="Neutron speed">
+            <button id="fast" data-spec="fast" class="on">Fast (no moderator)</button>
+            <button id="thermal" data-spec="thermal">Slowed by water</button>
+          </div></div>
+        <div class="row"><span class="lab">Fuel</span>
+          <div class="seg-btns" role="group" aria-label="Fuel">
+            <button id="u235" data-fuel="u235" class="on">U-235</button>
+            <button id="pu239" data-fuel="pu239">Pu-239</button>
+          </div></div>
+        <label>Uranium-238 blanket <output id="blanketOut">25 cm</output>
+          <input type="range" id="blanket" min="0" max="40" step="1" value="25"></label>
+        <label>Coolant and steel <output id="steelOut">10%</output>
+          <input type="range" id="steel" min="0" max="30" step="1" value="10"></label>
+        <nav class="presets"><span>Try</span>
+          <button data-preset="ebr">EBR-I</button>
+          <button data-preset="water">Water reactor</button>
+          <button data-preset="pu">Plutonium breeder</button>
+        </nav>
+      </div>
+    </div>
+  </section>
+
+  <footer>
+    <p>Every fission frees about two and a half neutrons, but a fuel atom can also swallow a neutron without splitting,
+      so the useful number is η, the neutrons you get back for each one the fuel absorbs. One of them must go on to the next fission.
+      The rest are spare. A spare neutron caught by uranium-238 turns it into plutonium-239, which is new fuel.
+      If more than one spare survives for every fuel atom burned, the reactor makes more fuel than it uses. Proving that was EBR-I’s real job.
+      The four bulbs came first. The values here are rounded textbook numbers, not a reactor design.</p>
+  </footer>
+</main>
+<script src="app.js"></script>
