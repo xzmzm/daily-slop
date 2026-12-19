@@ -1,0 +1,69 @@
+<!doctype html>
+<html lang="en">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Printed Twice · Rudolf Hell’s self-correcting tape</title>
+<link rel="stylesheet" href="style.css">
+<main>
+  <header>
+    <div>
+      <p class="kicker">Rudolf Hell, born 19 December 1901 &nbsp;/&nbsp; Hellschreiber, 1929</p>
+      <h1>Printed <i>Twice</i></h1>
+    </div>
+    <div class="meters">
+      <div><span>Sent</span><strong id="sent">0</strong></div>
+      <div><span>Elements</span><strong id="elements">0</strong></div>
+      <div class="hot"><span>Slant</span><strong id="slant">0°</strong></div>
+    </div>
+  </header>
+
+  <section class="wire">
+    <span class="tag">On the wire</span>
+    <canvas id="wire" width="1200" height="56" aria-label="Keyed tone, on and off"></canvas>
+    <span class="tag right">122.5 baud · 2.5 characters a second</span>
+  </section>
+
+  <section class="tape-wrap">
+    <div class="scroller"><canvas id="tape" width="1200" height="236" aria-label="Received paper tape"></canvas></div>
+    <p id="note" class="note" aria-live="polite"></p>
+  </section>
+
+  <section class="send">
+    <form id="form">
+      <input id="msg" maxlength="32" value="HELL 1929" autocomplete="off" spellcheck="false" aria-label="Message">
+      <button id="send" type="submit">Send ▶</button>
+    </form>
+    <nav class="presets" aria-label="Example messages">
+      <span>Try</span>
+      <button data-msg="CQ CQ DE DL1HS">CQ CQ DE DL1HS</button>
+      <button data-msg="HAPPY BIRTHDAY RUDOLF">HAPPY BIRTHDAY RUDOLF</button>
+      <button data-msg="PRESS 19.12.1901">PRESS 19.12.1901</button>
+    </nav>
+  </section>
+
+  <section class="receiver">
+    <h2>Receiver <small>change it any time — the tape reprints</small></h2>
+    <div class="dials">
+      <label>Clock error <output id="errOut">0.0%</output>
+        <input type="range" id="err" min="-3" max="3" step="0.1" value="0"></label>
+      <label>Start phase <output id="phaseOut">0%</output>
+        <input type="range" id="phase" min="0" max="99" step="1" value="0"></label>
+      <label>Static <output id="noiseOut">0%</output>
+        <input type="range" id="noise" min="0" max="20" step="1" value="0"></label>
+      <div class="checks">
+        <label class="check"><input type="checkbox" id="twin" checked> Two-turn helix (print twice)</label>
+        <label class="check"><input type="checkbox" id="fast"> Fast ×4</label>
+        <label class="check"><input type="checkbox" id="sound"> Sound</label>
+      </div>
+    </div>
+  </section>
+
+  <footer>
+    <p>The sender scans each character as 7 columns of 7 dots, bottom to top, and keys a tone on and off.
+      There is no sync signal. The receiver’s helix turns once per column and prints whatever arrives.
+      Because the helix has two turns, every dot lands on the paper twice, one line height apart.
+      If the two clocks disagree the text slants. If the receiver starts mid-column a single copy is cut in half,
+      but the seam between the two copies always holds one whole line.</p>
+  </footer>
+</main>
+<script src="app.js"></script>
