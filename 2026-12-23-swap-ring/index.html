@@ -1,0 +1,60 @@
+<!doctype html>
+<html lang="en">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Swap Ring · a kidney exchange puzzle</title>
+<link rel="stylesheet" href="style.css">
+<main>
+  <section class="board">
+    <svg id="stage" role="group" aria-label="Pairs of patients and donors, with arrows from each donor to the patients who could take their kidney">
+      <defs>
+        <marker id="tipFaint" viewBox="0 0 10 10" refX="7" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M1,1L8,5L1,9"/></marker>
+        <marker id="tipLive" viewBox="0 0 10 10" refX="6" refY="5" markerWidth="4.4" markerHeight="4.4" orient="auto"><path d="M0,0L10,5L0,10z"/></marker>
+        <marker id="tipDone" viewBox="0 0 10 10" refX="6" refY="5" markerWidth="4" markerHeight="4" orient="auto"><path d="M0,0L10,5L0,10z"/></marker>
+      </defs>
+      <g id="arrows"></g><g id="tokens"></g><g id="moving"></g>
+    </svg>
+    <ul class="key" aria-label="Who can give to whom">
+      <li><i class="o">O</i>gives to anyone</li>
+      <li><i class="a">A</i>gives to A, AB</li>
+      <li><i class="b">B</i>gives to B, AB</li>
+      <li><i class="ab">AB</i>gives to AB</li>
+    </ul>
+  </section>
+
+  <section class="panel">
+    <header>
+      <h1>Swap Ring</h1>
+      <p class="lede">Each patient has someone willing to give them a kidney, but it’s the wrong match. Pass the kidneys round so more patients get one.</p>
+    </header>
+
+    <div class="score">
+      <strong><span id="count">0</span><small id="total">of 6</small></strong>
+      <p>patients get a kidney<br><b id="target">The best plan reaches 6</b></p>
+    </div>
+    <p id="status" aria-live="polite"></p>
+
+    <div class="controls">
+      <div class="row main">
+        <button id="solve">Show a best plan</button>
+        <button id="clear">Clear</button>
+        <button id="end" disabled>End the chain</button>
+      </div>
+      <div class="row"><span>Pool</span>
+        <button data-pool="six">6 pairs</button><button data-pool="ten">10 pairs</button><button id="shuffle">New pool</button></div>
+      <div class="row"><span>Biggest ring</span>
+        <button data-limit="2">2 pairs</button><button data-limit="3">3 pairs</button></div>
+      <div class="row"><span>Stranger</span>
+        <button id="stranger" aria-pressed="false">Add a donor with no patient</button></div>
+    </div>
+    <ul id="plan"></ul>
+  </section>
+
+  <footer>
+    <p>On 23 December 1954, surgeons in Boston moved a kidney from Ronald Herrick to his identical twin Richard, who lived another eight years. It was the first organ transplant that lasted, and it worked because the two were genetically the same. Most people don’t have a twin to ask.</p>
+    <p>Drugs now hold back rejection, but blood type and antibodies can still rule a donor out. So hospitals swap donors between families. Everyone in a ring is operated on at the same time, because a donor whose partner already has a kidney could change their mind. Three pairs means six operating rooms, which is why rings stay small.</p>
+    <p>The pairs here are invented, and real programmes also weigh age, distance, urgency and tissue match.</p>
+  </footer>
+</main>
+<script src="match.js"></script>
+<script src="app.js"></script>
