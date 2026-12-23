@@ -1,0 +1,49 @@
+<!doctype html>
+<html lang="en">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Short Sheet · wrap a present with too little paper</title>
+<link rel="stylesheet" href="style.css">
+<main>
+  <section class="side">
+    <h1>Short Sheet</h1>
+    <p class="lede">It’s Christmas Eve, the shops are shut and this is all the paper left. Turn each present until its sheet will cover it, then fold.</p>
+    <div id="presents" role="group" aria-label="Presents"></div>
+    <form id="own" hidden>
+      <fieldset><legend>Your box, cm</legend>
+        <label>Long <input id="ownA" type="number" min="2" max="120" step="0.5"></label>
+        <label>Wide <input id="ownB" type="number" min="2" max="120" step="0.5"></label>
+        <label>High <input id="ownH" type="number" min="1" max="120" step="0.5"></label>
+      </fieldset>
+      <fieldset><legend>Your paper, cm</legend>
+        <label>Long <input id="ownW" type="number" min="5" max="200" step="0.5"></label>
+        <label>Wide <input id="ownK" type="number" min="5" max="200" step="0.5"></label>
+      </fieldset>
+    </form>
+  </section>
+
+  <section class="work">
+    <p id="status" aria-live="polite"></p>
+    <canvas id="stage" role="img" aria-label="A box on a sheet of wrapping paper"></canvas>
+    <div class="bar">
+      <button id="fold" class="main">Fold it up</button>
+      <button id="sweep">Try every angle</button>
+      <p id="need"></p>
+    </div>
+    <div class="dial">
+      <p class="cap"><span>Part of the box not covered</span><output id="read" for="turn"></output></p>
+      <svg id="chart" role="img" aria-label="Part of the box not covered at each angle"></svg>
+      <input id="turn" type="range" min="0" max="90" step="1" value="0" aria-label="How far the present is turned on the sheet, in degrees">
+      <div id="ticks"></div>
+    </div>
+  </section>
+
+  <footer>
+    <p><b>Turning a box doesn’t save paper.</b> Wrapped straight, the book needs 42 × 28 cm, which is 1,176 cm². Turned 45°, it needs a 34.7 cm square, which is just over 1,200 cm². What changes is the shape. Turn the box when your paper is nearly square, and wrap it straight when the paper is long.</p>
+    <p><b>How it’s folded.</b> Square to the sheet, the paper rolls round the box and the two ends fold in. At other angles all four sides come up and over the top, with the spare paper at each corner pleated flat. The app picks whichever covers more. Places where the white back of the paper shows don’t count as covered.</p>
+    <p><b>Before you cut.</b> These sizes are the bare minimum, with nothing over for tape. Add 2 or 3 cm. The box always lies on its largest face, which needs the least paper.</p>
+  </footer>
+</main>
+<script src="fold.js"></script>
+<script src="draw.js"></script>
+<script src="app.js"></script>

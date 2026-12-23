@@ -1,0 +1,73 @@
+*{box-sizing:border-box}
+:root{--page:#f4c6c1;--pale:#fce5e1;--ink:#4a0f26;--soft:#7a3f50;--rule:#d99b99;--ok:#0d6243}
+body{margin:0;background:var(--page);color:var(--ink);font:17px/1.45 "Gill Sans","Gill Sans Nova",Cabin,"Trebuchet MS",sans-serif}
+main{width:min(95%,1480px);margin:auto;padding:24px 0 44px;display:grid;grid-template-columns:330px minmax(0,1fr);gap:18px 44px;align-items:start}
+h1,p,fieldset{margin:0;padding:0;border:0}
+h1{font-size:70px;line-height:.86;font-weight:700;letter-spacing:-.03em}
+.lede{margin-top:16px;font-size:18px}
+[hidden]{display:none!important}
+
+#presents{display:grid;gap:4px;margin:20px -12px 0}
+.present{display:grid;grid-template-columns:54px 1fr;gap:2px 14px;align-items:center;text-align:left;width:100%;font:inherit;color:inherit;background:none;border:0;border-radius:12px;padding:9px 12px;cursor:pointer}
+.present canvas{grid-row:1/3;width:54px;height:54px;border-radius:5px;display:block}
+.present b{font-size:20px;line-height:1.1;align-self:end}
+.present b i{font-style:normal;font-size:15px;color:var(--ok);margin-left:8px}
+.present span{font-size:15px;line-height:1.25;color:var(--soft);align-self:start}
+.present:hover{background:#f8d5d0}
+.present.on{background:var(--pale)}
+
+#own{display:grid;gap:12px;margin-top:12px}
+#own fieldset{display:grid;grid-template-columns:repeat(3,1fr);gap:8px}
+#own legend{font-size:15px;color:var(--soft);padding:0 0 4px}
+#own label{font-size:14px;color:var(--soft)}
+#own input{display:block;width:100%;font:inherit;font-size:18px;color:var(--ink);background:var(--pale);border:1.5px solid var(--rule);border-radius:8px;padding:6px 8px}
+
+#status{font-size:27px;line-height:1.25;font-weight:600;letter-spacing:-.01em;min-height:2.5em;max-width:33em;text-wrap:balance}
+#stage{display:block;width:100%;height:clamp(300px,calc(100vh - 400px),620px);touch-action:none;cursor:grab}
+#stage:active{cursor:grabbing}
+.bar{display:flex;flex-wrap:wrap;align-items:center;gap:10px 12px;margin-top:6px}
+.bar button{font:inherit;font-size:18px;font-weight:600;line-height:1;color:var(--ink);background:none;border:2px solid var(--ink);border-radius:999px;padding:12px 20px;cursor:pointer}
+.bar button.main{background:var(--ink);color:var(--pale);min-width:136px}
+.bar button:hover{background:var(--pale);color:var(--ink)}
+#need{flex:1 1 16em;font-size:16px;line-height:1.3;color:var(--soft);margin-left:8px}
+
+.dial{margin-top:16px}
+.cap{display:flex;justify-content:space-between;font-size:16px;color:var(--soft)}
+#read{color:var(--ink);font-weight:600;font-variant-numeric:tabular-nums}
+#chart{display:block;width:100%;height:96px;overflow:visible}
+#chart .grid{stroke:var(--rule);stroke-width:1}
+#chart .base{stroke:var(--ink);stroke-width:1.5}
+#chart text{font-size:13px;fill:var(--soft)}
+#chart .line{fill:none;stroke:var(--ink);stroke-width:2;stroke-linejoin:round}
+#chart .good{stroke:var(--ok);stroke-width:7;stroke-linecap:round}
+#chart .try{fill:var(--page);stroke:var(--ink);stroke-width:2.5}
+#chart .try.ok{fill:var(--ok);stroke:var(--page);stroke-width:2}
+#chart .now{stroke:var(--ink);stroke-width:1;stroke-dasharray:2 4}
+#chart .tip rect{fill:var(--ink)}#chart .tip text{fill:var(--pale)}
+#turn{display:block;width:calc(100% - 64px);height:28px;margin:0 32px;appearance:none;-webkit-appearance:none;background:none;cursor:ew-resize}
+#turn::-webkit-slider-runnable-track{height:4px;border-radius:2px;background:var(--rule)}
+#turn::-moz-range-track{height:4px;border-radius:2px;background:var(--rule)}
+#turn::-webkit-slider-thumb{-webkit-appearance:none;width:28px;height:28px;margin-top:-12px;border-radius:50%;background:var(--ink);border:3px solid var(--pale)}
+#turn::-moz-range-thumb{width:22px;height:22px;border-radius:50%;background:var(--ink);border:3px solid var(--pale)}
+#ticks{position:relative;height:28px}
+#ticks button{position:absolute;transform:translateX(-50%);font:inherit;font-size:15px;color:var(--soft);background:none;border:0;border-radius:6px;padding:3px 7px;cursor:pointer;font-variant-numeric:tabular-nums}
+#ticks button:hover{background:var(--pale);color:var(--ink)}
+button:focus-visible,input:focus-visible{outline:3px solid var(--ok);outline-offset:2px}
+
+footer{grid-column:1/-1;display:grid;grid-template-columns:repeat(3,1fr);gap:14px 44px;margin-top:18px;font-size:16px;line-height:1.5}
+footer b{display:block;font-size:18px}
+@media (max-width:940px){
+  main{grid-template-columns:minmax(0,1fr);padding-top:16px}
+  h1{font-size:52px}
+  .lede{margin-top:10px}
+  #presents{grid-template-columns:repeat(auto-fit,minmax(210px,1fr));margin:12px 0 0}
+  #stage{height:min(100vw,440px)}
+  #status{font-size:22px}
+  footer{grid-template-columns:1fr}
+}
+@media (max-width:520px){
+  #presents{grid-template-columns:1fr 1fr;gap:2px}
+  .present{grid-template-columns:34px 1fr;gap:0 9px;padding:7px}
+  .present canvas{width:34px;height:34px}
+  .present b{font-size:17px}.present b i{display:block;margin:0}.present span{font-size:13px}
+}
