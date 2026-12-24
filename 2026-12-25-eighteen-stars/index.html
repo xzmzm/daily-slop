@@ -1,0 +1,47 @@
+<!doctype html>
+<html lang="en">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Eighteen Stars · line up the Webb telescope’s mirrors</title>
+<link rel="stylesheet" href="style.css">
+<main>
+  <section class="scope">
+    <h1>Eighteen Stars</h1>
+    <p class="lede">The Webb telescope left Earth on Christmas morning, 2021. Its big mirror is 18 smaller ones, and at first each made its own picture of the same star.</p>
+    <svg id="mirror" viewBox="-3.56 -3.42 7.12 6.84" role="group" aria-label="Webb’s 18 mirrors"></svg>
+    <div class="bar">
+      <button id="one" disabled>Pick a mirror</button>
+      <button id="rest" class="main">Stack them all</button>
+    </div>
+    <div id="lift" hidden>
+      <p class="cap"><span id="liftName">Middle of the star, as you raise a mirror</span><output id="liftRead" for="height"></output></p>
+      <svg id="curve" viewBox="0 0 440 84" role="img" aria-label="Brightness in the middle at each height tried"></svg>
+      <input id="height" type="range" min="-530" max="530" step="10" value="0" disabled aria-label="Height of the mirror in nanometres">
+    </div>
+  </section>
+
+  <section class="view">
+    <p id="status" aria-live="polite"></p>
+    <div id="sky">
+      <canvas id="photo" width="720" height="480" role="img" aria-label="The telescope’s picture"></canvas>
+      <svg id="marks" viewBox="0 0 720 480" aria-hidden="true"></svg>
+      <p id="count" hidden><b id="times"></b><span>as bright in the middle<br>as one mirror alone</span></p>
+    </div>
+    <div class="under">
+      <div id="target" role="group" aria-label="What to look at" hidden>
+        <button id="single" aria-pressed="true">One star</button>
+        <button id="pair" aria-pressed="false">Two close stars</button>
+      </div>
+      <button id="again">Start again</button>
+      <p id="note"></p>
+    </div>
+  </section>
+
+  <footer>
+    <p><b>Why 324 and not 18?</b> Light is a wave. When 18 equal waves arrive in step, the wave in the middle is 18 times as tall, and brightness goes as the height squared: 18 × 18. The mirrors don’t catch any more light. It lands in a spot with about one eighteenth of the area.</p>
+    <p><b>How level is level?</b> Lower a mirror by a quarter of a wave, 530 nanometres in this infrared light, and its light travels half a wave further, so it cancels instead of adding. Webb’s mirrors are set to within tens of nanometres.</p>
+    <p><b>Why the spikes?</b> Light spreads at right angles to every straight edge. The hexagons give six long spikes. The arm across the top mirrors adds two faint sideways ones, and the other two arms are angled so theirs land on spikes that are already there.</p>
+  </footer>
+</main>
+<script src="optics.js"></script>
+<script src="app.js"></script>

@@ -1,0 +1,22 @@
+{
+  "output": "/Users/hm/prj/daily-slop/2026-12-25-eighteen-stars/video/eighteen-stars-zh-fish.mp4",
+  "provider": "Fish Audio REST API",
+  "model": "s2.1-pro-free",
+  "voice_id": "95d2e56952b446189d6160a821a08707",
+  "segment_durations": [
+    4.153469,
+    8.803265,
+    6.844082,
+    8.280816,
+    7.68,
+    6.791837,
+    5.276735,
+    5.903673,
+    5.590204,
+    6.530612,
+    6.530612
+  ],
+  "video_duration": 77.785306,
+  "fps": 15,
+  "resolution": "1920x1080"
+}
