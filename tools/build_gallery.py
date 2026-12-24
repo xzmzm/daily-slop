@@ -19,6 +19,7 @@ import os
 import re
 import secrets
 import shutil
+import signal
 import socket
 import struct
 import subprocess
@@ -73,10 +74,25 @@ def recoverable_discard(path):
     path.rename(destination)
 
 
+def playwright_headless_shells():
+    """Playwright's standalone headless browsers on macOS, newest first."""
+    cache = Path.home() / "Library/Caches/ms-playwright"
+    shells = cache.glob(
+        "chromium_headless_shell-*/chrome-headless-shell-mac-*/chrome-headless-shell"
+    )
+    return sorted(
+        shells,
+        key=lambda p: int(p.parent.parent.name.rpartition("-")[2]),
+        reverse=True,
+    )
+
+
 def find_chrome():
-    for c in CHROME_CANDIDATES:
+    # Prefer the headless shell: macOS treats a headless Google Chrome.app as
+    # the running Chrome, so the Dock icon opens no window while it is alive.
+    for c in [*playwright_headless_shells(), *CHROME_CANDIDATES]:
         if c and Path(c).exists():
-            return c
+            return str(c)
     return None
 
 
@@ -182,6 +198,29 @@ def find_free_port():
     with socket.socket(socket.AF_INET, socket.SOCK_STREAM) as s:
         s.bind(("127.0.0.1", 0))
         return s.getsockname()[1]
+
+
+def exit_on_signal(signum, _frame):
+    """Turn a termination signal into SystemExit so `finally` cleanup runs."""
+    signal.signal(signum, signal.SIG_IGN)  # a repeat must not interrupt cleanup
+    raise SystemExit(128 + signum)
+
+
+def start_watchdog(pid):
+    """Stop process `pid` if this script dies without cleaning up (SIGKILL).
+
+    The helper blocks reading a pipe that only this script holds open; the
+    kernel closes it however the script ends, which wakes the helper up.
+    """
+    if os.name != "posix":
+        return None
+    return subprocess.Popen(
+        ["/bin/sh", "-c", f"read -r _; kill {pid}"],
+        stdin=subprocess.PIPE,
+        stdout=subprocess.DEVNULL,
+        stderr=subprocess.DEVNULL,
+        start_new_session=True,  # survive a kill aimed at our process group
+    )
 
 
 def wait_for_devtools(port, proc, timeout):
@@ -343,6 +382,7 @@ def capture(chrome, port, project, tmp_dir, strict=False):
         ]
         return_code = None
         proc = None
+        watchdog = None
         devtools = None
         log = None
         try:
@@ -353,6 +393,7 @@ def capture(chrome, port, project, tmp_dir, strict=False):
                 stdout=log,
                 stderr=subprocess.STDOUT,
             )
+            watchdog = start_watchdog(proc.pid)
             websocket_url = wait_for_devtools(debug_port, proc, WAIT_S)
             devtools = DevToolsConnection(websocket_url)
             devtools.command("Page.enable")
@@ -386,6 +427,10 @@ def capture(chrome, port, project, tmp_dir, strict=False):
                 except subprocess.TimeoutExpired:
                     proc.kill()
                     return_code = proc.wait(timeout=5)
+            if watchdog:
+                watchdog.kill()  # before its pipe closes, so it never fires
+                watchdog.wait()
+                watchdog.stdin.close()
             if log:
                 log.close()
 
@@ -427,6 +472,7 @@ def capture(chrome, port, project, tmp_dir, strict=False):
 def main():
     take_shots = "--no-shots" not in sys.argv
     strict_shots = "--strict-shots" in sys.argv
+    signal.signal(signal.SIGTERM, exit_on_signal)
     SHOTS.mkdir(parents=True, exist_ok=True)
 
     print("scanning projects…")
