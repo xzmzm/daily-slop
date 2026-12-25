@@ -1,0 +1,52 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 400 400">
+  <defs>
+    <linearGradient id="white" x2=".98" y2=".2">
+      <stop stop-color="#dfdbbd"/><stop offset=".43" stop-color="#fffcee"/><stop offset="1" stop-color="#fff2cc"/>
+    </linearGradient>
+    <linearGradient id="blue" x2="1" y2="0">
+      <stop stop-color="#0c3976"/><stop offset=".4" stop-color="#0f57ba"/><stop offset="1" stop-color="#298cce"/>
+    </linearGradient>
+    <path id="jib" d="M204 40Q401 116 391 333Q261 294 175 305Q230 145 204 40"/>
+    <clipPath id="cut"><use href="#jib"/></clipPath>
+  </defs>
+  <g fill="none" stroke="#183646">
+    <path d="M12 345 190 16 391 333M146 336l48-221 57 220M173 339l29-152-10-163" stroke-width="1.8"/>
+    <path d="M190 8 221 337" stroke-width="5"/>
+    <path d="m170 116 53-5m-60 93 84-9" stroke-width="3"/>
+  </g>
+  <path d="M187 9 132 25l58-3Z" fill="#ffb323"/>
+  <path fill="url(#white)" d="M189 28Q108 125 44 290L214 301Z"/>
+  <path d="M54 265 209 235l3 25-166 28Z" fill="#1669ac"/>
+  <path d="M67 237 206 211l1 10-145 26Z" fill="#fcb134"/>
+  <g fill="none" stroke="#897e66" stroke-width="1.3" opacity=".58">
+    <path d="M189 29 90 290M189 29l-36 265M156 70l37-2m-68 44 71-2m-98 48 102-3m-127 51 133-6m-152 53 156-7"/>
+  </g>
+  <g font-family="Arial,sans-serif" font-weight="700" fill="#153853" text-anchor="middle" transform="rotate(-5 158 149)">
+    <text font-size="20" x="159" y="138" letter-spacing="2">AUS</text>
+    <text font-size="30" x="158" y="168">888</text>
+  </g>
+  <use href="#jib" fill="url(#blue)"/>
+  <g clip-path="url(#cut)">
+    <path d="M172 65Q278 206 391 201L401 246Q245 227 159 127Z" fill="#fffbde"/>
+    <path d="M156 132Q278 248 403 255L408 273Q278 277 155 167Z" fill="#fffbde"/>
+    <path d="M209 43Q365 205 322 321L395 342 386 124Z" fill="#96d6ea" opacity=".15"/>
+    <path d="M178 306Q261 265 391 334" fill="#0e478a"/>
+    <g fill="none" stroke="#082949" opacity=".45" stroke-width="1.2">
+      <path d="M204 40Q283 179 232 304M204 40Q360 179 304 317M204 43Q382 163 366 331"/>
+      <path d="M188 251Q293 297 391 292M200 204Q291 267 386 251M209 160Q311 228 370 206M208 108Q304 180 347 164M211 70Q249 111 304 110"/>
+    </g>
+  </g>
+  <path d="M39 287 216 299 217 305 38 294Z" fill="#0c304e"/>
+  <path fill="none" stroke="#103745" stroke-width="2" d="M42 291l75 48m91-36-69 30m7-37-33 44m64-36L5 345m194-42-22 35"/>
+  <path fill="#fff9d9" d="M101 345l36-29h65l49 19 53 4z"/>
+  <path fill="#183d57" d="m135 321 66 1 21 9-95 3zM14 345l-2-18h13l7 19zM355 334l45-5v5l-48 7Z"/>
+  <path d="M43 347q1-32 17-31l11 18 17 4 12-23 8 5 6 25Z" fill="#112c46"/>
+  <circle fill="#b87546" cx="60" cy="312" r="6"/><circle fill="#a7653b" cx="103" cy="310" r="6"/>
+  <path fill="#fc6022" d="m51 321 10-4 6 16-18 2zm43 5 7-11 9 4 2 10z"/>
+  <path d="M54 310q0-11 14 0zm43-1q1-11 17 0" stroke="#0b2744" stroke-width="2"/>
+  <path d="M8 350v-23Q155 335 367 317v20M45 327v24m37-23v20m40-19v20m43-22v20m38-21v17m33-21v18m43-19v17m45-18v17" fill="none" stroke="#123a50" stroke-width="1.6"/>
+  <path fill="#fffbe5" d="M6 342Q174 355 389 328L367 370Q138 391 32 373Z"/>
+  <path fill="#10509c" d="M8 347Q182 358 385 333l-5 8Q197 366 15 355zm14 16q130 18 347-2l-5 14-253 6-83-8z"/>
+  <path fill="#102e49" d="M35 374Q168 387 368 367l-5 12H39Z"/>
+  <text x="239" y="361" transform="rotate(-5 239 361)" fill="#112e41" font-family="Arial,sans-serif" font-style="italic" font-weight="bold" font-size="15" letter-spacing="1">MIN RIVER</text>
+</svg>

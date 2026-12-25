@@ -1,0 +1,22 @@
+{
+  "output": "/Users/hm/prj/daily-slop/2026-12-26-split-honours/video/split-honours-zh-fish.mp4",
+  "provider": "Fish Audio REST API",
+  "model": "s2.1-pro-free",
+  "voice_id": "95d2e56952b446189d6160a821a08707",
+  "segment_durations": [
+    4.440816,
+    8.097959,
+    5.172245,
+    8.803265,
+    6.60898,
+    6.112653,
+    5.22449,
+    5.903673,
+    4.754286,
+    6.426122,
+    4.754286
+  ],
+  "video_duration": 71.698776,
+  "fps": 15,
+  "resolution": "1920x1080"
+}

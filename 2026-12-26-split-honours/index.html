@@ -1,0 +1,119 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#fbf8ed">
+  <title>Split Honours · Sydney to Hobart 2025</title>
+  <link rel="stylesheet" href="style.css">
+  <script defer src="harbour.js"></script>
+  <script defer src="race.js"></script>
+</head>
+<body>
+  <main>
+    <section class="poster" aria-labelledby="title">
+      <canvas id="harbour" aria-hidden="true"></canvas>
+      <div class="fleet" aria-hidden="true">
+        <div class="boat maxi"><img src="assets/comanche.svg" alt=""></div>
+        <div class="boat jpk"><img src="assets/min-river.svg" alt=""></div>
+        <div class="plumb"></div>
+      </div>
+      <header>
+        <div class="route label">
+          <svg viewBox="0 0 90 24" aria-hidden="true">
+            <path fill="#122f44" d="M0 0h24v24H0z"/><path fill="#fffbed" d="M0 0h12v12H0zm12 12h12v12H12z"/>
+            <path fill="#e94326" d="M31 0h24v24H31z"/><path fill="#ffca3e" d="M31 0h24L31 24z"/>
+            <path fill="#133c60" d="M62 0h28l-9 12 9 12H62z"/><path fill="#fffbed" d="M62 8h22l-3 4 3 4H62z"/>
+          </svg>
+          Sydney to Hobart <span>/</span> 2025
+        </div>
+        <h1 id="title">Split <em>Honours</em></h1>
+        <p>How did the 41st boat win the race?</p>
+      </header>
+      <button id="guide" aria-haspopup="dialog" aria-label="Race guide">
+        <svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M12 11v5m0-9v.5"/></svg>
+        <span>Race guide</span>
+      </button>
+    </section>
+
+    <section class="deck" aria-label="Compare race results">
+      <div class="controls">
+        <div class="modes" role="group" aria-label="Official results">
+          <button id="line" aria-pressed="true">
+            <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 21V4m0 1c5-6 10 4 16-1v11c-6 5-11-5-16 1"/></svg>
+            Line honours
+          </button>
+          <button id="irc" aria-pressed="false">
+            <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 3h12v6c0 8-12 8-12 0zM6 5H2c0 5 1.5 7 4.8 7M18 5h4c0 5-1.5 7-4.8 7M12 15v3m-5 3h10m-8 0 3-3 3 3"/></svg>
+            IRC overall
+          </button>
+        </div>
+        <div class="slider-label">
+          <label for="weight">Handicap applied</label>
+          <output id="amount" for="weight">0%</output>
+        </div>
+        <div class="slider">
+          <div class="rail"><div class="fill"></div><i></i></div>
+          <input type="range" min="0" max="1000" value="0" id="weight" aria-describedby="slider-help">
+          <div class="ticks" aria-hidden="true"><span>0%</span><span>100%</span></div>
+          <button id="tie" title="Set both corrected times equal" aria-pressed="false">Dead heat</button>
+        </div>
+        <span id="slider-help" class="sr">Slide between the two official results. Intermediate values are hypothetical.</span>
+      </div>
+
+      <div class="results">
+        <table>
+          <caption class="sr">2025 Sydney to Hobart finish times and fleet places</caption>
+          <thead><tr>
+            <th class="label">Yacht</th><th class="label">Factor</th>
+            <th class="label" id="clock">Elapsed time</th><th class="label">Fleet</th>
+          </tr></thead>
+          <tbody>
+            <tr id="comanche">
+              <th scope="row">
+                <svg viewBox="0 0 34 36" aria-hidden="true">
+                  <path d="M16 1 3 28l13-2z" fill="#122f44"/><path d="M18 2v24l14 2Q34 11 18 2" fill="#e84423"/>
+                  <path d="M18 17v4l14 3-.4-4.5Z" fill="#ffb136"/><path d="M1 30h32l-5 4H5z" fill="#122f44"/>
+                </svg>
+                Comanche
+              </th>
+              <td class="factor"></td><td class="time"></td><td class="rank"></td>
+            </tr>
+            <tr id="river">
+              <th scope="row">
+                <svg viewBox="0 0 34 36" aria-hidden="true">
+                  <path d="M16 4 4 28l12-2z" fill="#327798"/><path d="M18 5v21l13 2Q34 12 18 5" fill="#1554a0"/>
+                  <path d="m18 12 11 6 2 5-13-7Z" fill="#fcf9ea"/><path d="M1 30h32l-5 4H5z" fill="#122f44"/>
+                </svg>
+                Min River
+              </th>
+              <td class="factor"></td><td class="time"></td><td class="rank"></td>
+            </tr>
+          </tbody>
+        </table>
+        <p id="story"></p>
+        <div class="sr" id="announcement" aria-live="polite"></div>
+      </div>
+    </section>
+  </main>
+  <dialog aria-labelledby="guide-title">
+    <form method="dialog"><button aria-label="Close guide" autofocus>
+      <svg viewBox="0 0 24 24" aria-hidden="true"><path d="m5 5 14 14M5 19 19 5"/></svg>
+    </button></form>
+    <div class="label">26 December 2025 · 628 nautical miles</div>
+    <h2 id="guide-title">One race, two prizes</h2>
+    <p><strong>Line honours</strong> goes to the first yacht across the finish in Hobart. The 30.48-metre Master Lock Comanche made it in just over 53 hours.</p>
+    <p><strong>IRC overall</strong> goes to the lowest corrected time. Each yacht has a rating based on its design. Multiply its elapsed seconds by that rating, then round to the nearest second.</p>
+    <div class="math">
+      <div>Comanche <b>53:03:36 × 2.040 = 108:14:33</b></div>
+      <div>Min River <b>95:38:26 × 1.024 = 97:56:09</b></div>
+    </div>
+    <p>Jiang Lin and Alexis Loison sailed the 10.3-metre Min River to 41st on the water and first overall. They were the first two-person crew to win the Tattersall Cup.</p>
+    <p>Drag the slider to apply part of each rating. At 50%, for example, Comanche’s factor is halfway from 1 to 2.040. These settings are hypothetical. The bows show who leads, with gaps exaggerated for visibility. Fleet places come from the final results.</p>
+    <footer>
+      <a href="https://rolexsydneyhobart.com/race/2025/results/" target="_blank" rel="noopener">Official results ↗</a>
+      <a href="https://ircrating.org/irc-certificate/what-is-irc/" target="_blank" rel="noopener">IRC rules ↗</a>
+    </footer>
+  </dialog>
+</body>
+</html>

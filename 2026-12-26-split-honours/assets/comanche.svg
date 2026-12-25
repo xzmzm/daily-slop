@@ -1,0 +1,66 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 400 400">
+  <defs>
+    <linearGradient id="main" x2="1" y2=".18">
+      <stop stop-color="#36576a"/><stop offset=".43" stop-color="#122f46"/><stop offset="1" stop-color="#071d32"/>
+    </linearGradient>
+    <linearGradient id="kite" x2="1" y2=".13">
+      <stop stop-color="#a82416"/><stop offset=".25" stop-color="#ee3720"/><stop offset=".72" stop-color="#ff5523"/><stop offset="1" stop-color="#ff7331"/>
+    </linearGradient>
+    <path id="sail" d="M191 28Q344 66 375 189Q401 279 394 347Q301 311 171 319Q221 158 191 28Z"/>
+    <clipPath id="cut"><use href="#sail"/></clipPath>
+    <g id="sailor">
+      <path fill="#0c2230" d="M-4 0l1-10 3-3 4 1 2 5-5 7z"/><circle fill="#af6836" cx="2" cy="-15" r="3.1"/>
+      <path fill="#101e29" d="M-2-15q0-6 6-3l3 2z"/><path stroke="#e14321" stroke-width="2.4" d="M-2-11l4 2"/>
+    </g>
+  </defs>
+  <!-- Backstay, carbon mast and spreaders -->
+  <path d="M19 351 181 17 399 348M169 114l14-91 14 164-19 151M140 347l46-196 46 190" fill="none" stroke="#12354b" stroke-width=".85"/>
+  <path d="M177 8h3l24 340h-8zM164 109l42-3-15 4zM164 186l55-5-24 5zM166 255l60-6-27 6z" fill="#0b2132"/>
+  <path d="m177 10-48 8 49 1Z" fill="#f54922"/>
+  <path d="M39 313Q59 236 86 141Q105 84 150 25L178 22L197 315Q101 318 39 313" fill="url(#main)"/>
+  <path fill="#061c2b" d="M149 25Q111 92 93 146L50 303l-11 10 47-172q19-57 63-116Z"/>
+  <path d="M68 211Q126 198 190 159L192 202Q121 226 60 239Z" fill="#f34a26"/>
+  <path d="M62 233Q149 220 192 201L192 211Q151 226 58 246Z" fill="#ffb33b"/>
+  <g fill="none" stroke="#b7dcda" opacity=".33" stroke-width=".95">
+    <path d="M128 56 181 52M106 94l78-7M91 131l95-8M80 166l108-8M71 201l119-8M61 236l131-8M50 273l145-5M44 304l152-2"/>
+    <path d="M149 25 39 313M149 25l47 289M150 25l-23 288"/>
+  </g>
+  <g fill="#fff7dc" font-family="Arial, sans-serif" font-weight="700" text-anchor="middle" transform="rotate(-4 144 100)">
+    <text x="144" y="103" font-size="13" letter-spacing="3">CAY</text>
+    <text x="145" y="127" font-size="25" letter-spacing="1">007</text>
+  </g>
+  <path d="M185 19 380 346M182 46l-11 290M181 30l5 157-30 154M183 107l-30 235" fill="none" stroke="#2f4651"/>
+  <use href="#sail" fill="url(#kite)"/>
+  <g clip-path="url(#cut)">
+    <path d="M191 28Q291 96 312 159Q340 229 330 333L419 377 389 104Z" fill="#ffbe56" opacity=".17"/>
+    <path d="M152 137Q278 245 423 197L417 241Q289 276 157 196Z" fill="#ffe6b1"/>
+    <path d="M156 150Q279 250 419 209L415 245Q283 270 145 190Z" fill="#ffb336"/>
+    <path d="M159 205Q297 270 411 248L411 275Q294 283 157 235Z" fill="#ad251c"/>
+    <path d="M168 316Q256 287 395 345L378 368Z" fill="#ad2216"/>
+    <g fill="none" stroke="#ac3823" stroke-width=".85" opacity=".73">
+      <path d="M176 275Q308 302 394 300M188 224Q316 271 391 254M196 170Q307 229 381 210M199 117Q291 185 365 163M197 72Q271 131 342 121"/>
+      <path d="M192 29Q260 134 228 322M192 29Q328 145 286 325M192 29Q362 118 348 337M171 319Q333 246 382 218M171 319Q337 305 393 295M171 319 394 347"/>
+    </g>
+    <path d="M191 28Q403 83 394 347" fill="none" stroke="#ffcc6c" stroke-width="5"/>
+  </g>
+  <path fill="#0a2435" d="m29 313 169 1-2 8-169-5zM30 347l4-9 59 1 16 6 17-13 47-1 56 16 168-3v5z"/>
+  <path d="m131 334 38-1 32 9-73-1z" fill="#66868c"/>
+  <path d="M156 322 34 347m160-27-90 27m88-26-11 25m-11-27-150 34m298-19 39 10" fill="none" stroke="#203a49" stroke-width="1.2"/>
+  <g transform="translate(0 349)">
+    <use href="#sailor" x="31"/><use href="#sailor" x="42" y="-2"/><use href="#sailor" x="54" y="-1"/>
+    <use href="#sailor" x="65" y="2"/><use href="#sailor" x="77"/><use href="#sailor" x="84" y="-2"/>
+    <use href="#sailor" x="94"/><use href="#sailor" x="105" y="-1"/><use href="#sailor" x="114" y="2"/>
+    <use href="#sailor" x="123" y="-1"/><use href="#sailor" x="134"/><use href="#sailor" x="213"/>
+  </g>
+  <g fill="none" stroke="#223949" stroke-width=".9">
+    <path d="M15 351v-13Q176 346 374 332v14M24 345v6m29-14v15m30-12v12m35-12v13m37-13v14m36-15v14m28-14v14m32-16v13m31-14v12m33-11v12m31-13v12"/>
+    <circle cx="53" cy="339" r="8"/><circle cx="86" cy="342" r="8"/>
+  </g>
+  <!-- Fine bow, low transom and a red waterline -->
+  <path fill="#0a2233" d="M2 347Q198 357 389 340L374 373Q180 392 26 370Z"/>
+  <path fill="#ee4323" d="M7 352Q135 368 378 362L373 374 258 380 76 378 24 369Z"/>
+  <path fill="#0b283a" d="M20 363Q181 379 375 368L365 381 44 376Z"/>
+  <path d="M3 347Q181 358 388 340" stroke="#fce5b8" stroke-width="1.5" fill="none"/>
+  <path fill="#6d93a0" d="m212 355 42-2-5 3-35 1zm48-2 28-2-5 3-26 2z"/>
+  <text x="294" y="361" transform="rotate(-4 294 361)" font-family="Arial,sans-serif" font-weight="bold" font-style="italic" font-size="10" letter-spacing=".8" fill="#fffae6">COMANCHE</text>
+</svg>
