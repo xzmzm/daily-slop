@@ -1,0 +1,120 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Raised Crown — Hagia Sophia’s 537 vs 562 Dome</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <div class="sheet">
+    <header class="masthead">
+      <div class="title-block">
+        <span class="kicker">CONSTANTINOPLE · DECEMBER 27, 537</span>
+        <h1>Raised Crown</h1>
+        <p class="subtitle">
+          Lift Hagia Sophia’s dome by 6.25 meters and watch a heavier shell cut its outward thrust by a third, pulling the line of thrust back inside the piers.
+        </p>
+      </div>
+      <div class="status-pill" id="status-pill" data-status="marginal">
+        <span class="status-dot"></span>
+        <span id="status-label">MARGINAL · OUTSIDE CORE</span>
+      </div>
+    </header>
+
+    <main class="stage">
+      <section class="canvas-card" aria-label="Hagia Sophia cross-section">
+        <canvas id="dome-canvas" width="1120" height="720"></canvas>
+        <div class="canvas-legend">
+          <span><i class="swatch swatch-thrust"></i>Line of thrust</span>
+          <span><i class="swatch swatch-core"></i>Middle-third core</span>
+          <span><i class="swatch swatch-ghost"></i>537 / 562 reference</span>
+          <span class="drag-hint">Drag the golden crown handle up or down</span>
+        </div>
+      </section>
+
+      <aside class="controls-card" aria-label="Structural controls and readouts">
+        <div class="panel-section">
+          <div class="section-head">
+            <h2>Historical Profiles</h2>
+            <span class="mini-note">31.8 m clear span</span>
+          </div>
+          <div class="preset-row" role="group" aria-label="Dome presets">
+            <button type="button" class="preset-btn active" id="preset-537" data-rise="7.6">
+              <strong>537 AD</strong>
+              <span>7.6 m flat</span>
+            </button>
+            <button type="button" class="preset-btn" id="preset-limit" data-rise="11.54">
+              <strong>Quake Limit</strong>
+              <span>11.5 m</span>
+            </button>
+            <button type="button" class="preset-btn" id="preset-562" data-rise="13.85">
+              <strong>562 AD</strong>
+              <span>13.85 m (+6.25)</span>
+            </button>
+          </div>
+        </div>
+
+        <div class="panel-section">
+          <div class="slider-head">
+            <label for="rise-slider">Crown rise above cornice</label>
+            <output id="rise-output" for="rise-slider">7.60 m</output>
+          </div>
+          <input id="rise-slider" type="range" min="6.0" max="18.0" step="0.05" value="7.6">
+          <div class="slider-ticks">
+            <span>6.0 m</span>
+            <span class="tick-537">537 (7.6)</span>
+            <span class="tick-562">562 (13.85)</span>
+            <span>18.0 m</span>
+          </div>
+          <div class="apex-line">
+            <span>Apex above marble floor</span>
+            <strong id="apex-output">49.4 m</strong>
+          </div>
+        </div>
+
+        <div class="panel-section action-row">
+          <button type="button" class="toggle-btn" id="buttress-toggle" aria-pressed="false">
+            <span class="toggle-indicator"></span>
+            <span>Exterior Buttresses</span>
+            <strong id="buttress-state">OFF</strong>
+          </button>
+          <button type="button" class="tremor-btn" id="tremor-btn">
+            Test 558 Tremor (0.11g)
+          </button>
+        </div>
+
+        <div class="panel-section metrics-grid">
+          <div class="metric">
+            <span class="metric-label">Outward Thrust (H)</span>
+            <strong class="metric-value" id="metric-thrust">959 t</strong>
+            <span class="metric-sub" id="metric-thrust-delta">baseline 537 AD</span>
+          </div>
+          <div class="metric">
+            <span class="metric-label">Dome Brick Weight</span>
+            <strong class="metric-value" id="metric-weight">1,761 t</strong>
+            <span class="metric-sub" id="metric-weight-delta">40 ribs · brick shell</span>
+          </div>
+          <div class="metric">
+            <span class="metric-label">Thrust Angle</span>
+            <strong class="metric-value" id="metric-angle">28.6°</strong>
+            <span class="metric-sub" id="metric-ratio">H / V = 0.54</span>
+          </div>
+          <div class="metric">
+            <span class="metric-label">Pier Wall Margin</span>
+            <strong class="metric-value" id="metric-margin">+0.89 m</strong>
+            <span class="metric-sub" id="metric-margin-sub">inside outer face</span>
+          </div>
+        </div>
+
+        <p class="story-note" id="story-note">
+          In 537 AD, the shallow saucer dome pushed sideways with 959 tonnes of radial thrust. The piers leaned outward and held for 21 years—until the 558 earthquake pushed the thrust line past the stone.
+        </p>
+      </aside>
+    </main>
+  </div>
+
+  <script src="physics.js"></script>
+  <script src="app.js"></script>
+</body>
+</html>
